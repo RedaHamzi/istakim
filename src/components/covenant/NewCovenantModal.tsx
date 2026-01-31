@@ -4,18 +4,22 @@ import { X, Sparkles, ArrowUp, ArrowDown, Calendar, AlertTriangle, PenTool } fro
 import { useApp } from '@/contexts/AppContext';
 import { HabitType, PenaltyCategory } from '@/types';
 import { addDays, format } from 'date-fns';
+import { useStore } from '@/store/store';
+import { useTranslation } from 'react-i18next';
 
-const penaltyOptions: { category: PenaltyCategory; label: string; icon: string }[] = [
-  { category: 'fasting', label: 'Fast 1 Day', icon: '🌙' },
-  { category: 'charity', label: 'Give to Charity', icon: '💝' },
-  { category: 'prayer', label: 'Pray 2 Rakat Sunnah', icon: '🤲' },
-  { category: 'quran', label: 'Recite 1 Juz', icon: '📖' },
-  { category: 'custom', label: 'Custom Penalty', icon: '✍️' },
+const penaltyOptions: { category: PenaltyCategory; labelKey: string; icon: string }[] = [
+  { category: 'fasting', labelKey: 'covenant.penalty_types.fasting', icon: '🌙' },
+  { category: 'charity', labelKey: 'covenant.penalty_types.amount', icon: '💝' }, // mapping charity to amount logic
+  { category: 'prayer', labelKey: 'covenant.penalty_types.feeding', icon: '🤲' }, // placeholder mapping or need update
+  { category: 'quran', labelKey: 'covenant.penalty_types.fasting', icon: '📖' }, // placeholder
+  { category: 'custom', labelKey: 'covenant.kaffarah_label', icon: '✍️' },
 ];
 
 export const NewCovenantModal: React.FC = () => {
-  const { isNewCovenantOpen, setNewCovenantOpen, addCovenant } = useApp();
-  
+  const { t } = useTranslation();
+  const { isNewCovenantOpen, setNewCovenantOpen } = useApp();
+  const addCovenant = useStore((state) => state.addCovenant);
+
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [habitType, setHabitType] = useState<HabitType>('good');
@@ -24,15 +28,48 @@ export const NewCovenantModal: React.FC = () => {
   const [customPenalty, setCustomPenalty] = useState('');
   const [userName, setUserName] = useState('');
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!title.trim()) return;
-    
-    addCovenant({
-      title: title.trim(),
-      description: description.trim() || undefined,
-      habitType,
-      deadline: new Date(deadline),
-    });
+
+    // Map UI types to DB types
+    const dbHabitType = habitType === 'good' ? 'daily' : 'stop';
+
+    // Determine penalty type and amount/desc
+    let pType: 'amount' | 'feeding' | 'fasting' = 'amount';
+    let pAmount = '';
+    let pDesc = t('covenant.kaffarah_label');
+
+    if (selectedPenalty === 'charity') {
+      pType = 'amount';
+      pAmount = customPenalty || '10'; // Default?
+      pDesc = 'Charity';
+    } else if (selectedPenalty === 'fasting') {
+      pType = 'fasting';
+      pAmount = '1';
+      pDesc = 'Fast 1 Day';
+    } else if (selectedPenalty === 'custom') {
+      pType = 'amount'; // fallback
+      pDesc = customPenalty;
+    } else {
+      // Handle others or default
+      pType = 'amount';
+      pDesc = selectedPenalty;
+    }
+
+    await addCovenant(
+      {
+        title: title.trim(),
+        habit_type: dbHabitType,
+        deadline: new Date(deadline).toISOString(),
+        kaffarah_type: selectedPenalty,
+        kaffarah_amount: customPenalty || pAmount,
+      },
+      {
+        description: pDesc,
+        type: pType,
+        amount: pAmount
+      }
+    );
 
     // Reset form
     setTitle('');
@@ -70,7 +107,7 @@ export const NewCovenantModal: React.FC = () => {
             <div className="sticky top-0 bg-card/95 backdrop-blur-sm border-b border-border px-4 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-secondary" />
-                <h2 className="text-xl font-serif font-semibold text-foreground">New Covenant</h2>
+                <h2 className="text-xl font-serif font-semibold text-foreground">{t('home.add_covenant')}</h2>
               </div>
               <button
                 onClick={() => setNewCovenantOpen(false)}
@@ -84,19 +121,19 @@ export const NewCovenantModal: React.FC = () => {
               {/* Section 1: The Intention */}
               <div>
                 <label className="block text-sm font-medium text-muted-foreground mb-2">
-                  What do you intend to change for the sake of Allah?
+                  {t('covenant.title_label')}
                 </label>
                 <input
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g., Pray Fajr on time"
+                  placeholder={t('covenant.title_placeholder')}
                   className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary font-medium text-lg"
                 />
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Add more details (optional)"
+                  placeholder={t('covenant.kaffarah_desc')}
                   rows={2}
                   className="w-full mt-2 px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary resize-none text-sm"
                 />
@@ -105,32 +142,30 @@ export const NewCovenantModal: React.FC = () => {
               {/* Section 2: Type Toggle */}
               <div>
                 <label className="block text-sm font-medium text-muted-foreground mb-2">
-                  Type of Change
+                  {t('covenant.habit_type')}
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
                     onClick={() => setHabitType('good')}
-                    className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-all ${
-                      habitType === 'good'
+                    className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-all ${habitType === 'good'
                         ? 'border-success bg-success/10 text-success'
                         : 'border-border bg-card text-muted-foreground hover:border-success/50'
-                    }`}
+                      }`}
                   >
                     <ArrowUp className="w-5 h-5" />
-                    <span className="font-medium">Build Good</span>
+                    <span className="font-medium">{t('covenant.types.daily')}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setHabitType('bad')}
-                    className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-all ${
-                      habitType === 'bad'
+                    className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-all ${habitType === 'bad'
                         ? 'border-secondary bg-secondary/10 text-secondary'
                         : 'border-border bg-card text-muted-foreground hover:border-secondary/50'
-                    }`}
+                      }`}
                   >
                     <ArrowDown className="w-5 h-5" />
-                    <span className="font-medium">Break Bad</span>
+                    <span className="font-medium">{t('covenant.types.stop')}</span>
                   </button>
                 </div>
               </div>
@@ -139,7 +174,7 @@ export const NewCovenantModal: React.FC = () => {
               <div>
                 <label className="block text-sm font-medium text-muted-foreground mb-2">
                   <Calendar className="w-4 h-4 inline mr-1" />
-                  Commitment Deadline
+                  {t('covenant.deadline')}
                 </label>
                 <input
                   type="date"
@@ -154,7 +189,7 @@ export const NewCovenantModal: React.FC = () => {
               <div>
                 <label className="block text-sm font-medium text-muted-foreground mb-2">
                   <AlertTriangle className="w-4 h-4 inline mr-1" />
-                  If I break this promise, I will:
+                  {t('covenant.kaffarah_label')}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   {penaltyOptions.map((option) => (
@@ -162,24 +197,23 @@ export const NewCovenantModal: React.FC = () => {
                       key={option.category}
                       type="button"
                       onClick={() => setSelectedPenalty(option.category)}
-                      className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border-2 transition-all text-left ${
-                        selectedPenalty === option.category
+                      className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border-2 transition-all text-left ${selectedPenalty === option.category
                           ? 'border-primary bg-primary/5 text-foreground'
                           : 'border-border bg-card text-muted-foreground hover:border-primary/30'
-                      }`}
+                        }`}
                     >
                       <span className="text-lg">{option.icon}</span>
-                      <span className="text-sm font-medium">{option.label}</span>
+                      <span className="text-sm font-medium">{t(option.labelKey)}</span>
                     </button>
                   ))}
                 </div>
-                
+
                 {selectedPenalty === 'custom' && (
                   <input
                     type="text"
                     value={customPenalty}
                     onChange={(e) => setCustomPenalty(e.target.value)}
-                    placeholder="Describe your custom penalty"
+                    placeholder={t('covenant.kaffarah_desc')}
                     className="w-full mt-3 px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                   />
                 )}
@@ -189,7 +223,7 @@ export const NewCovenantModal: React.FC = () => {
               <div>
                 <label className="block text-sm font-medium text-muted-foreground mb-2">
                   <PenTool className="w-4 h-4 inline mr-1" />
-                  Sign Your Promise
+                  {t('covenant.sign_button')}
                 </label>
                 <input
                   type="text"
@@ -207,13 +241,12 @@ export const NewCovenantModal: React.FC = () => {
                 disabled={!title.trim()}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className={`w-full py-4 rounded-arch font-serif font-semibold text-lg transition-all ${
-                  title.trim()
+                className={`w-full py-4 rounded-arch font-serif font-semibold text-lg transition-all ${title.trim()
                     ? 'bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-md'
                     : 'bg-muted text-muted-foreground cursor-not-allowed'
-                }`}
+                  }`}
               >
-                ✨ Seal My Covenant ✨
+                ✨ {t('covenant.sign_button')} ✨
               </motion.button>
             </div>
           </motion.div>

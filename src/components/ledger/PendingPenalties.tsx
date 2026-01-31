@@ -1,33 +1,40 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Clock, Hand } from 'lucide-react';
-import { useApp } from '@/contexts/AppContext';
+import { useStore } from '@/store/store';
 import { format } from 'date-fns';
 
 export const PendingPenalties: React.FC = () => {
-  const { penalties, fulfillPenalty } = useApp();
+  const { penalties, fulfillPenalty, refreshPenalties } = useStore();
   const [holdingId, setHoldingId] = useState<number | null>(null);
   const [holdProgress, setHoldProgress] = useState(0);
 
-  const unpaidPenalties = penalties.filter(p => !p.isPaid);
+  useEffect(() => {
+    refreshPenalties();
+  }, [refreshPenalties]);
+
+  const unpaidPenalties = penalties; // Store already filters for unpaid in simple fetch, or we filter here if store has all. 
+  // Implementation in store returns `WHERE pl.is_paid = 0`, so all are unpaid.
 
   const handleHoldStart = (id: number) => {
     setHoldingId(id);
     setHoldProgress(0);
-    
+
+    // Clear any existing interval
+    if ((window as any).__holdInterval) clearInterval((window as any).__holdInterval);
+
     const interval = setInterval(() => {
       setHoldProgress(prev => {
         if (prev >= 100) {
           clearInterval(interval);
           fulfillPenalty(id);
           setHoldingId(null);
-          return 0;
+          return 0; // Reset
         }
         return prev + 5;
       });
-    }, 100);
+    }, 50); // Faster hold
 
-    // Store interval for cleanup
     (window as any).__holdInterval = interval;
   };
 
@@ -39,12 +46,11 @@ export const PendingPenalties: React.FC = () => {
     setHoldProgress(0);
   };
 
+  // Map store types to icons
   const penaltyIcons: Record<string, string> = {
     fasting: '🌙',
-    charity: '💝',
-    prayer: '🤲',
-    quran: '📖',
-    custom: '✍️',
+    amount: '💝',
+    feeding: '🤲',
   };
 
   return (
@@ -62,21 +68,21 @@ export const PendingPenalties: React.FC = () => {
           >
             <div className="flex items-start gap-3">
               <div className="w-12 h-12 rounded-full bg-destructive/10 flex items-center justify-center flex-shrink-0 text-2xl">
-                {penalty.definition ? penaltyIcons[penalty.definition.category] : '⚠️'}
+                {penalty.type ? penaltyIcons[penalty.type] || '⚠️' : '⚠️'}
               </div>
-              
+
               <div className="flex-1 min-w-0">
                 <p className="font-medium text-foreground">
-                  {penalty.covenant?.title || 'Unknown Covenant'}
+                  {penalty.covenant_title || 'Unknown Covenant'}
                 </p>
                 <p className="text-sm text-muted-foreground mt-0.5">
-                  {penalty.definition?.description || 'Penalty required'}
+                  {penalty.description || 'Penalty required'}
                 </p>
-                
-                {penalty.brokenDate && (
+
+                {penalty.date_incurred && (
                   <div className="flex items-center gap-1.5 mt-2 text-xs text-muted-foreground">
                     <Clock className="w-3 h-3" />
-                    <span>Broken on {format(new Date(penalty.brokenDate), 'MMM d, yyyy')}</span>
+                    <span>Broken on {format(new Date(penalty.date_incurred), 'MMM d, yyyy')}</span>
                   </div>
                 )}
               </div>

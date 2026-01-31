@@ -1,0 +1,29 @@
+{
+    "app_name": "إستقم",
+    "home": {
+        "days_left": "الأيام المتبقية",
+        "today_checklist": "قائمة اليوم",
+        "no_habits": "لا يوجد عهود بعد. ابدأ عهداً جديداً!",
+        "add_covenant": "عهد جديد"
+    },
+    "covenant": {
+        "title_label": "النية",
+        "title_placeholder": "مثلاً: قراءة القرآن، صيام الاثنين",
+        "habit_type": "نوع العادة",
+        "types": {
+            "daily": "يومي",
+            "weekly": "أسبوعي",
+            "stop": "ترك عادة سيئة",
+            "once": "مرة واحدة"
+        },
+        "deadline": "الموعد النهائي",
+        "kaffarah_label": "الكفارة",
+        "kaffarah_desc": "ماذا ستقدم إذا أخلفت وعدك؟",
+        "penalty_types": {
+            "amount": "صدقة مالية",
+            "feeding": "إطعام مسكين",
+            "fasting": "صيام يوم"
+        },
+        "sign_button": "توقيع العهد"
+    }
+}

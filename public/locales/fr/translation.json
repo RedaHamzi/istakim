@@ -1,0 +1,29 @@
+{
+    "app_name": "Istakim",
+    "home": {
+        "days_left": "Jours restants",
+        "today_checklist": "Liste d'aujourd'hui",
+        "no_habits": "Pas encore d'habitudes. Commencez un nouveau pacte !",
+        "add_covenant": "Nouveau Pacte"
+    },
+    "covenant": {
+        "title_label": "Intention (Niyyah)",
+        "title_placeholder": "ex: Lire le Coran, Jeûner le lundi",
+        "habit_type": "Type d'habitude",
+        "types": {
+            "daily": "Quotidien",
+            "weekly": "Hebdomadaire",
+            "stop": "Arrêter une habitude",
+            "once": "Une fois"
+        },
+        "deadline": "Date limite",
+        "kaffarah_label": "Kaffarah (Pénalité)",
+        "kaffarah_desc": "Qu'offrirez-vous si vous rompez cette promesse ?",
+        "penalty_types": {
+            "amount": "Montant Charité",
+            "feeding": "Nourrir une personne",
+            "fasting": "Jeûner un jour"
+        },
+        "sign_button": "Signer ma promesse"
+    }
+}

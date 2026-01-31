@@ -1,0 +1,29 @@
+{
+    "app_name": "Istakim",
+    "home": {
+        "days_left": "Days Left",
+        "today_checklist": "Today's Checklist",
+        "no_habits": "No habits yet. Start a new covenant!",
+        "add_covenant": "New Covenant"
+    },
+    "covenant": {
+        "title_label": "Intention (Niyyah)",
+        "title_placeholder": "e.g., Read Quran, Fast Mondays",
+        "habit_type": "Habit Type",
+        "types": {
+            "daily": "Daily",
+            "weekly": "Weekly",
+            "stop": "Stop Bad Habit",
+            "once": "One-time"
+        },
+        "deadline": "Deadline",
+        "kaffarah_label": "Kaffarah (Penalty)",
+        "kaffarah_desc": "What will you offer if you break this promise?",
+        "penalty_types": {
+            "amount": "Charity Amount",
+            "feeding": "Feed a Person",
+            "fasting": "Fast a Day"
+        },
+        "sign_button": "Sign My Promise"
+    }
+}
