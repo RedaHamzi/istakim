@@ -1,0 +1,224 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, Sparkles, ArrowUp, ArrowDown, Calendar, AlertTriangle, PenTool } from 'lucide-react';
+import { useApp } from '@/contexts/AppContext';
+import { HabitType, PenaltyCategory } from '@/types';
+import { addDays, format } from 'date-fns';
+
+const penaltyOptions: { category: PenaltyCategory; label: string; icon: string }[] = [
+  { category: 'fasting', label: 'Fast 1 Day', icon: '🌙' },
+  { category: 'charity', label: 'Give to Charity', icon: '💝' },
+  { category: 'prayer', label: 'Pray 2 Rakat Sunnah', icon: '🤲' },
+  { category: 'quran', label: 'Recite 1 Juz', icon: '📖' },
+  { category: 'custom', label: 'Custom Penalty', icon: '✍️' },
+];
+
+export const NewCovenantModal: React.FC = () => {
+  const { isNewCovenantOpen, setNewCovenantOpen, addCovenant } = useApp();
+  
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [habitType, setHabitType] = useState<HabitType>('good');
+  const [deadline, setDeadline] = useState(format(addDays(new Date(), 30), 'yyyy-MM-dd'));
+  const [selectedPenalty, setSelectedPenalty] = useState<PenaltyCategory>('fasting');
+  const [customPenalty, setCustomPenalty] = useState('');
+  const [userName, setUserName] = useState('');
+
+  const handleSubmit = () => {
+    if (!title.trim()) return;
+    
+    addCovenant({
+      title: title.trim(),
+      description: description.trim() || undefined,
+      habitType,
+      deadline: new Date(deadline),
+    });
+
+    // Reset form
+    setTitle('');
+    setDescription('');
+    setHabitType('good');
+    setDeadline(format(addDays(new Date(), 30), 'yyyy-MM-dd'));
+    setSelectedPenalty('fasting');
+    setCustomPenalty('');
+    setUserName('');
+    setNewCovenantOpen(false);
+  };
+
+  return (
+    <AnimatePresence>
+      {isNewCovenantOpen && (
+        <>
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setNewCovenantOpen(false)}
+            className="fixed inset-0 bg-foreground/20 backdrop-blur-sm z-50"
+          />
+
+          {/* Modal */}
+          <motion.div
+            initial={{ opacity: 0, y: '100%' }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: '100%' }}
+            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+            className="fixed inset-x-0 bottom-0 z-50 max-h-[90vh] overflow-y-auto rounded-t-arch-xl bg-card shadow-lg"
+          >
+            {/* Header */}
+            <div className="sticky top-0 bg-card/95 backdrop-blur-sm border-b border-border px-4 py-4 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-secondary" />
+                <h2 className="text-xl font-serif font-semibold text-foreground">New Covenant</h2>
+              </div>
+              <button
+                onClick={() => setNewCovenantOpen(false)}
+                className="w-8 h-8 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors"
+              >
+                <X className="w-5 h-5 text-muted-foreground" />
+              </button>
+            </div>
+
+            <div className="p-4 space-y-6 pb-8">
+              {/* Section 1: The Intention */}
+              <div>
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
+                  What do you intend to change for the sake of Allah?
+                </label>
+                <input
+                  type="text"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="e.g., Pray Fajr on time"
+                  className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary font-medium text-lg"
+                />
+                <textarea
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Add more details (optional)"
+                  rows={2}
+                  className="w-full mt-2 px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary resize-none text-sm"
+                />
+              </div>
+
+              {/* Section 2: Type Toggle */}
+              <div>
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
+                  Type of Change
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setHabitType('good')}
+                    className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-all ${
+                      habitType === 'good'
+                        ? 'border-success bg-success/10 text-success'
+                        : 'border-border bg-card text-muted-foreground hover:border-success/50'
+                    }`}
+                  >
+                    <ArrowUp className="w-5 h-5" />
+                    <span className="font-medium">Build Good</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHabitType('bad')}
+                    className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-all ${
+                      habitType === 'bad'
+                        ? 'border-secondary bg-secondary/10 text-secondary'
+                        : 'border-border bg-card text-muted-foreground hover:border-secondary/50'
+                    }`}
+                  >
+                    <ArrowDown className="w-5 h-5" />
+                    <span className="font-medium">Break Bad</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Section 3: The Deadline */}
+              <div>
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
+                  <Calendar className="w-4 h-4 inline mr-1" />
+                  Commitment Deadline
+                </label>
+                <input
+                  type="date"
+                  value={deadline}
+                  onChange={(e) => setDeadline(e.target.value)}
+                  min={format(new Date(), 'yyyy-MM-dd')}
+                  className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                />
+              </div>
+
+              {/* Section 4: The Kaffarah (Penalty) */}
+              <div>
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
+                  <AlertTriangle className="w-4 h-4 inline mr-1" />
+                  If I break this promise, I will:
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  {penaltyOptions.map((option) => (
+                    <button
+                      key={option.category}
+                      type="button"
+                      onClick={() => setSelectedPenalty(option.category)}
+                      className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border-2 transition-all text-left ${
+                        selectedPenalty === option.category
+                          ? 'border-primary bg-primary/5 text-foreground'
+                          : 'border-border bg-card text-muted-foreground hover:border-primary/30'
+                      }`}
+                    >
+                      <span className="text-lg">{option.icon}</span>
+                      <span className="text-sm font-medium">{option.label}</span>
+                    </button>
+                  ))}
+                </div>
+                
+                {selectedPenalty === 'custom' && (
+                  <input
+                    type="text"
+                    value={customPenalty}
+                    onChange={(e) => setCustomPenalty(e.target.value)}
+                    placeholder="Describe your custom penalty"
+                    className="w-full mt-3 px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                  />
+                )}
+              </div>
+
+              {/* Section 5: Finalization */}
+              <div>
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
+                  <PenTool className="w-4 h-4 inline mr-1" />
+                  Sign Your Promise
+                </label>
+                <input
+                  type="text"
+                  value={userName}
+                  onChange={(e) => setUserName(e.target.value)}
+                  placeholder="Your name"
+                  className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary font-serif italic text-lg"
+                />
+              </div>
+
+              {/* Submit Button */}
+              <motion.button
+                type="button"
+                onClick={handleSubmit}
+                disabled={!title.trim()}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className={`w-full py-4 rounded-arch font-serif font-semibold text-lg transition-all ${
+                  title.trim()
+                    ? 'bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-md'
+                    : 'bg-muted text-muted-foreground cursor-not-allowed'
+                }`}
+              >
+                ✨ Seal My Covenant ✨
+              </motion.button>
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+};
