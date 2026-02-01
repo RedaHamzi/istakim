@@ -64,8 +64,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       const database = dbService.getDB();
       if (!database) return;
 
-      // 1. Fetch Covenants (status=active)
-      const covResult = await database.query('SELECT * FROM covenants WHERE status = "active"');
+      // 1. Fetch Covenants (status=active), newest first
+      const covResult = await database.query('SELECT * FROM covenants WHERE status = "active" ORDER BY created_at DESC');
       const fetchedCovenants = (covResult.values as any[] || []).map(c => ({
         ...c,
         id: Number(c.id),

@@ -28,10 +28,10 @@ interface CovenantDetailsModalProps {
     covenant: Covenant | null;
 }
 
-export const CovenantDetailsModal: React.FC<CovenantDetailsModalProps> = ({ onClose, covenant }) => {
+export const CovenantDetailsModal: React.FC<CovenantDetailsModalProps> = ({ isOpen = true, onClose, covenant }) => {
     const { t } = useTranslation();
 
-    if (!covenant) return null;
+    if (!isOpen || !covenant) return null;
 
     // Parse constraints safely
     let constraints: string[] = [];
