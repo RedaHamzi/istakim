@@ -1,10 +1,12 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Clock, Hand, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
 import { format } from 'date-fns';
 
 const ITEMS_PER_PAGE = 4;
+const HOLD_DURATION_MS = 1000; // Exact hold time required
+const PROGRESS_INTERVAL_MS = 16; // ~60fps updates
 
 export const PendingPenalties: React.FC = () => {
   const { penalties, fulfillPenalty } = useApp();
@@ -12,6 +14,11 @@ export const PendingPenalties: React.FC = () => {
   const [holdProgress, setHoldProgress] = useState(0);
   const [currentPage, setCurrentPage] = useState(0);
   const [slideDirection, setSlideDirection] = useState<'left' | 'right'>('right');
+
+  // Use refs to track hold timing precisely
+  const holdStartTimeRef = useRef<number | null>(null);
+  const holdIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const hasCompletedRef = useRef(false);
 
   // Sort by date_incurred (newest first) and filter unpaid
   const sortedPenalties = useMemo(() => {
@@ -46,34 +53,54 @@ export const PendingPenalties: React.FC = () => {
     }
   };
 
-  const handleHoldStart = (id: number) => {
+  const handleHoldStart = useCallback((id: number) => {
+    // Clear any existing interval
+    if (holdIntervalRef.current) {
+      clearInterval(holdIntervalRef.current);
+    }
+
     setHoldingId(id);
     setHoldProgress(0);
+    holdStartTimeRef.current = Date.now();
+    hasCompletedRef.current = false;
 
-    if ((window as any).__holdInterval) clearInterval((window as any).__holdInterval);
+    // Use requestAnimationFrame-like interval for smooth visual updates
+    holdIntervalRef.current = setInterval(() => {
+      if (holdStartTimeRef.current === null || hasCompletedRef.current) return;
 
-    const interval = setInterval(() => {
-      setHoldProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(interval);
+      const elapsed = Date.now() - holdStartTimeRef.current;
+      const progress = Math.min((elapsed / HOLD_DURATION_MS) * 100, 100);
+
+      setHoldProgress(progress);
+
+      // Only trigger when we've held for EXACTLY the full duration
+      if (elapsed >= HOLD_DURATION_MS && !hasCompletedRef.current) {
+        hasCompletedRef.current = true;
+        if (holdIntervalRef.current) {
+          clearInterval(holdIntervalRef.current);
+        }
+        // Small delay to show 100% completion before action
+        setTimeout(() => {
           fulfillPenalty(id);
           setHoldingId(null);
-          return 0;
-        }
-        return prev + 5;
-      });
-    }, 50);
+          setHoldProgress(0);
+        }, 100);
+      }
+    }, PROGRESS_INTERVAL_MS);
+  }, [fulfillPenalty]);
 
-    (window as any).__holdInterval = interval;
-  };
-
-  const handleHoldEnd = () => {
-    if ((window as any).__holdInterval) {
-      clearInterval((window as any).__holdInterval);
+  const handleHoldEnd = useCallback(() => {
+    // Only reset if we haven't completed
+    if (!hasCompletedRef.current) {
+      if (holdIntervalRef.current) {
+        clearInterval(holdIntervalRef.current);
+        holdIntervalRef.current = null;
+      }
+      holdStartTimeRef.current = null;
+      setHoldingId(null);
+      setHoldProgress(0);
     }
-    setHoldingId(null);
-    setHoldProgress(0);
-  };
+  }, []);
 
   const getIcon = (text: string) => {
     const lower = text.toLowerCase();
@@ -194,8 +221,8 @@ export const PendingPenalties: React.FC = () => {
                   setCurrentPage(index);
                 }}
                 className={`w-2.5 h-2.5 rounded-full transition-all duration-200 ${index === currentPage
-                    ? 'bg-secondary scale-125'
-                    : 'bg-primary/20 hover:bg-primary/40'
+                  ? 'bg-secondary scale-125'
+                  : 'bg-primary/20 hover:bg-primary/40'
                   }`}
                 aria-label={`Go to page ${index + 1}`}
               />

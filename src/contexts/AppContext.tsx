@@ -167,16 +167,119 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     }
   }, [loadData]);
 
+  // Check for "End of Day" reset - process unmarked items from previous days
+  const checkDailyReset = useCallback(async () => {
+    const dbService = DatabaseService.getInstance();
+    const db = dbService.getDB();
+    if (!db) return;
+
+    // Get the last processed date from localStorage
+    const lastProcessedDate = localStorage.getItem('istakim-last-processed-date');
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayStr = today.toLocaleDateString('en-GB'); // DD/MM/YYYY format
+
+    // If we already processed today, skip
+    if (lastProcessedDate === todayStr) return;
+
+    // Get yesterday's date
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayStr = yesterday.toLocaleDateString('en-GB');
+
+    console.log(`Daily reset check: Last processed=${lastProcessedDate}, Today=${todayStr}, Yesterday=${yesterdayStr}`);
+
+    try {
+      // Find all active covenants that had NO log for yesterday
+      // These are "forgotten" items that should be marked as broken
+      const activeCovenants = await db.query(`
+        SELECT c.* FROM covenants c
+        WHERE c.status = 'active'
+        AND c.id NOT IN (
+          SELECT covenant_id FROM habit_logs WHERE check_date = ?
+        )
+      `, [yesterdayStr]);
+
+      const unmarkedCovenants = (activeCovenants.values as any[] || []);
+
+      if (unmarkedCovenants.length > 0) {
+        console.log(`Found ${unmarkedCovenants.length} unmarked covenants from ${yesterdayStr}. Processing as broken.`);
+
+        for (const cov of unmarkedCovenants) {
+          const covenantId = Number(cov.id);
+
+          // 1. Insert habit log as 'broken' for yesterday at 23:59
+          await db.run(
+            'INSERT INTO habit_logs (covenant_id, check_date, check_time, status) VALUES (?, ?, ?, ?)',
+            [covenantId, yesterdayStr, '23:59', 'broken']
+          );
+
+          // 2. Update covenant status to 'broken'
+          await db.run('UPDATE covenants SET status = "broken" WHERE id = ?', [covenantId]);
+
+          // 3. Create penalty entry if covenant has a penalty
+          if (cov.penalty) {
+            await db.run(
+              'INSERT INTO penalty_ledger (covenant_id, penalty, date_incurred, is_paid) VALUES (?, ?, ?, 0)',
+              [covenantId, cov.penalty, yesterday.toISOString()]
+            );
+          }
+
+          console.log(`Covenant ${covenantId} ("${cov.title}") marked as broken for ${yesterdayStr}`);
+        }
+
+        await dbService.save();
+      }
+
+      // Update last processed date
+      localStorage.setItem('istakim-last-processed-date', todayStr);
+
+      // Reload data if we processed anything
+      if (unmarkedCovenants.length > 0) {
+        await loadData();
+      }
+
+    } catch (e) {
+      console.error('Daily reset check failed:', e);
+    }
+  }, [loadData]);
+
   useEffect(() => {
     loadData();
   }, [loadData]);
 
-  // Check for expired covenants after covenants are loaded
+  // Check for expired covenants and daily reset after covenants are loaded
   useEffect(() => {
     if (!isLoading && covenants.length > 0) {
       checkExpiredCovenants();
+      checkDailyReset();
     }
-  }, [isLoading, covenants.length, checkExpiredCovenants]);
+  }, [isLoading, covenants.length, checkExpiredCovenants, checkDailyReset]);
+
+  // Refresh data when app regains focus (to re-check date and update checklist)
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        console.log('App regained focus, checking for data refresh...');
+        checkDailyReset();
+        loadData();
+      }
+    };
+
+    const handleFocus = () => {
+      console.log('Window focused, checking for data refresh...');
+      checkDailyReset();
+      loadData();
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('focus', handleFocus);
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('focus', handleFocus);
+    };
+  }, [checkDailyReset, loadData]);
 
   const addCovenant = useCallback(async (covenantData: Omit<Covenant, 'id' | 'created_at' | 'status' | 'streak_count'>) => {
     const dbService = DatabaseService.getInstance();
