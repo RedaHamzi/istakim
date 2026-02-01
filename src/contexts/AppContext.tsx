@@ -77,7 +77,6 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         SELECT pl.*, c.title as covenant_title 
         FROM penalty_ledger pl
         LEFT JOIN covenants c ON pl.covenant_id = c.id
-        WHERE pl.is_paid = 0
       `);
       const fetchedPenalties = (penResult.values as any[] || []).map(p => ({
         ...p,

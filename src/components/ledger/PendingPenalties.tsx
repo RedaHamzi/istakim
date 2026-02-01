@@ -16,6 +16,7 @@ export const PendingPenalties: React.FC = () => {
   // Sort by date_incurred (newest first) and filter unpaid
   const sortedPenalties = useMemo(() => {
     return [...penalties]
+      .filter(p => !p.is_paid)
       .sort((a, b) => {
         const dateA = a.date_incurred ? new Date(a.date_incurred).getTime() : 0;
         const dateB = b.date_incurred ? new Date(b.date_incurred).getTime() : 0;
@@ -192,11 +193,10 @@ export const PendingPenalties: React.FC = () => {
                   setSlideDirection(index > currentPage ? 'right' : 'left');
                   setCurrentPage(index);
                 }}
-                className={`w-2.5 h-2.5 rounded-full transition-all duration-200 ${
-                  index === currentPage
+                className={`w-2.5 h-2.5 rounded-full transition-all duration-200 ${index === currentPage
                     ? 'bg-secondary scale-125'
                     : 'bg-primary/20 hover:bg-primary/40'
-                }`}
+                  }`}
                 aria-label={`Go to page ${index + 1}`}
               />
             ))}
