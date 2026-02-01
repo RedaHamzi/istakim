@@ -24,7 +24,7 @@ export const ListModal: React.FC<ListModalProps> = ({ isOpen, onClose, title, ch
                     />
 
                     {/* Modal Content */}
-                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 pointer-events-none">
                         <motion.div
                             initial={{ scale: 0.95, opacity: 0, y: 20 }}
                             animate={{ scale: 1, opacity: 1, y: 0 }}

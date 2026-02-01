@@ -4,7 +4,15 @@
         "days_left": "Days Left",
         "today_checklist": "Today's Checklist",
         "no_habits": "No habits yet. Start a new covenant!",
-        "add_covenant": "New Covenant"
+        "add_covenant": "New Covenant",
+        "daily_balance": {
+            "title": "The Daily Balance",
+            "start": "The day is young. Set your intention and begin.",
+            "progress": "You are building your scale. {{count}} tasks remaining.",
+            "complete": "Ma sha Allah, your day is complete in steadfastness.",
+            "streak": "Total Streak",
+            "today": "Today"
+        }
     },
     "covenant": {
         "title_label": "Intention (Niyyah)",
@@ -18,9 +26,11 @@
         "kaffarah_label": "Kaffarah (Penalty)",
         "kaffarah_desc": "What will you offer if you break this promise?",
         "penalty_types": {
-            "amount": "Charity Amount",
-            "feeding": "Feed a Person",
-            "fasting": "Fast a Day"
+            "amount": "Give Charity",
+            "feeding": "Feed 10 Masakine",
+            "fasting": "Fast 3 Days",
+            "prayer": "Pray 4 Raka'at",
+            "custom": "Custom Penalty"
         },
         "sign_button": "Sign My Promise"
     }

@@ -64,7 +64,7 @@ export class DatabaseService {
       CREATE TABLE IF NOT EXISTS covenants (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
-        habit_type TEXT NOT NULL, -- 'daily', 'weekly', 'stop', 'once'
+        habit_type TEXT NOT NULL, -- 'gain', 'stop'
         deadline TEXT, -- ISO Date string
         deadline_time TEXT, -- HH:mm string
         constraints TEXT, -- JSON string
@@ -98,7 +98,7 @@ export class DatabaseService {
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         covenant_id INTEGER NOT NULL,
         completion_date TEXT NOT NULL,
-        status TEXT, -- 'completed', 'skipped', 'failed'
+        status TEXT, -- 'completed', 'failed'
         FOREIGN KEY(covenant_id) REFERENCES covenants(id)
       );
     `;

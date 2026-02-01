@@ -4,7 +4,15 @@
         "days_left": "Jours restants",
         "today_checklist": "Liste d'aujourd'hui",
         "no_habits": "Pas encore d'habitudes. Commencez un nouveau pacte !",
-        "add_covenant": "Nouveau Pacte"
+        "add_covenant": "Nouveau Pacte",
+        "daily_balance": {
+            "title": "La Balance Quotidienne",
+            "start": "La journée est jeune. Placez votre intention et commencez.",
+            "progress": "Vous construisez votre balance. {{count}} tâches restantes.",
+            "complete": "Ma sha Allah, votre journée est complète dans la fermeté.",
+            "streak": "Série Totale",
+            "today": "Aujourd'hui"
+        }
     },
     "covenant": {
         "title_label": "Intention (Niyyah)",
@@ -18,9 +26,11 @@
         "kaffarah_label": "Kaffarah (Pénalité)",
         "kaffarah_desc": "Qu'offrirez-vous si vous rompez cette promesse ?",
         "penalty_types": {
-            "amount": "Montant Charité",
-            "feeding": "Nourrir une personne",
-            "fasting": "Jeûner un jour"
+            "amount": "Donner une aumône",
+            "feeding": "Nourrir 10 pauvres",
+            "fasting": "Jeûner 3 jours",
+            "prayer": "Prier 4 Rak'at",
+            "custom": "Pénalité personnalisée"
         },
         "sign_button": "Signer ma promesse"
     }

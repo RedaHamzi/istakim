@@ -128,13 +128,13 @@ export const CovenantDetailsModal: React.FC<CovenantDetailsModalProps> = ({ isOp
                                             case 'custom':
                                                 return covenant.kaffarah_amount;
                                             case 'charity':
-                                                return `Give ${covenant.kaffarah_amount} in charity`;
+                                                return t('covenant.penalty_types.amount');
                                             case 'fasting':
                                                 return t('covenant.penalty_types.fasting');
+                                            case 'feeding':
+                                                return t('covenant.penalty_types.feeding');
                                             case 'prayer':
-                                                return t('covenant.penalty_types.feeding'); // 'prayer' maps to feeding in creation
-                                            case 'quran':
-                                                return 'Read Quran';
+                                                return t('covenant.penalty_types.prayer');
                                             default:
                                                 return covenant.kaffarah_amount || covenant.kaffarah_type;
                                         }

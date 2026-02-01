@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { DailyAyahCard } from '@/components/home/DailyAyahCard';
 import { CovenantCarousel } from '@/components/home/CovenantCarousel';
 import { DailyChecklist } from '@/components/home/DailyChecklist';
-import { EncouragementZone } from '@/components/home/EncouragementZone';
+import { DailyBalanceCard } from '@/components/home/DailyBalanceCard';
 import { CovenantDetailsModal } from '@/components/covenant/CovenantDetailsModal';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { getHijriDate } from '@/services/hijriService';
@@ -78,8 +78,8 @@ const HomePage: React.FC = () => {
       {/* Daily Checklist */}
       <DailyChecklist />
 
-      {/* Encouragement Zone */}
-      <EncouragementZone />
+      {/* Daily Balance Card */}
+      <DailyBalanceCard />
 
       {/* Details Modal */}
       <CovenantDetailsModal

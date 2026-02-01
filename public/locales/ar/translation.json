@@ -4,7 +4,15 @@
         "days_left": "الأيام المتبقية",
         "today_checklist": "قائمة اليوم",
         "no_habits": "لا يوجد عهود بعد. ابدأ عهداً جديداً!",
-        "add_covenant": "عهد جديد"
+        "add_covenant": "عهد جديد",
+        "daily_balance": {
+            "title": "الميزان اليومي",
+            "start": "اليوم في بدايته. اعقد نيتك وابدأ.",
+            "progress": "أنت تبني ميزانك. بقي {{count}} مهام اليوم.",
+            "complete": "ما شاء الله، يومك مكتمل بالثبات.",
+            "streak": "مجموع الأيام",
+            "today": "اليوم"
+        }
     },
     "covenant": {
         "title_label": "النية",
@@ -18,9 +26,11 @@
         "kaffarah_label": "الكفارة",
         "kaffarah_desc": "ماذا ستقدم إذا أخلفت وعدك؟",
         "penalty_types": {
-            "amount": "صدقة مالية",
-            "feeding": "إطعام مسكين",
-            "fasting": "صيام يوم"
+            "amount": "تصدق بصدقة",
+            "feeding": "إطعام 10 مساكين",
+            "fasting": "صيام 3 أيام",
+            "prayer": "صلاة 4 ركعات",
+            "custom": "كفارة مخصصة"
         },
         "sign_button": "توقيع العهد"
     }

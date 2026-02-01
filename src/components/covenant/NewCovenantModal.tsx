@@ -8,11 +8,11 @@ import { useStore } from '@/store/store';
 import { useTranslation } from 'react-i18next';
 
 const penaltyOptions: { category: PenaltyCategory; labelKey: string; icon: string }[] = [
+  { category: 'feeding', labelKey: 'covenant.penalty_types.feeding', icon: '🍲' },
   { category: 'fasting', labelKey: 'covenant.penalty_types.fasting', icon: '🌙' },
   { category: 'charity', labelKey: 'covenant.penalty_types.amount', icon: '💝' },
-  { category: 'prayer', labelKey: 'covenant.penalty_types.feeding', icon: '🤲' },
-  { category: 'quran', labelKey: 'covenant.penalty_types.fasting', icon: '📖' },
-  { category: 'custom', labelKey: 'covenant.kaffarah_label', icon: '✍️' },
+  { category: 'prayer', labelKey: 'covenant.penalty_types.prayer', icon: '🤲' },
+  { category: 'custom', labelKey: 'covenant.penalty_types.custom', icon: '✍️' },
 ];
 
 export const NewCovenantModal: React.FC = () => {
@@ -30,7 +30,7 @@ export const NewCovenantModal: React.FC = () => {
   const [constraints, setConstraints] = useState<string[]>([]);
   const [constraintInput, setConstraintInput] = useState('');
 
-  const [selectedPenalty, setSelectedPenalty] = useState<PenaltyCategory>('fasting');
+  const [selectedPenalty, setSelectedPenalty] = useState<PenaltyCategory>('feeding');
   const [customPenalty, setCustomPenalty] = useState('');
   const [userName, setUserName] = useState('');
 
@@ -45,8 +45,14 @@ export const NewCovenantModal: React.FC = () => {
     setConstraints(constraints.filter((_, i) => i !== index));
   };
 
+  const isFormValid = () => {
+    if (!title.trim() || !userName.trim()) return false;
+    if (selectedPenalty === 'custom' && !customPenalty.trim()) return false;
+    return true;
+  };
+
   const handleSubmit = async () => {
-    if (!title.trim() || !userName.trim()) return;
+    if (!isFormValid()) return;
 
     // Map UI types to DB types
     const dbHabitType = habitType === 'good' ? 'daily' : 'stop';
@@ -54,33 +60,41 @@ export const NewCovenantModal: React.FC = () => {
     // Determine penalty type and amount/desc
     let pType: 'amount' | 'feeding' | 'fasting' = 'amount';
     let pAmount = '';
-    let pDesc = t('covenant.kaffarah_label');
+    let pDesc = '';
 
-    if (selectedPenalty === 'charity') {
-      pType = 'amount';
-      pAmount = customPenalty || '10';
-      pDesc = 'Charity';
-    } else if (selectedPenalty === 'fasting') {
-      pType = 'fasting';
-      pAmount = '1';
-      pDesc = 'Fast 1 Day';
-    } else if (selectedPenalty === 'custom') {
-      pType = 'amount'; // fallback
-      pDesc = customPenalty;
-    } else {
-      pType = 'amount';
-      pDesc = selectedPenalty;
+    switch (selectedPenalty) {
+      case 'feeding':
+        pType = 'feeding';
+        pDesc = 'Feed 10 Masakine';
+        break;
+      case 'fasting':
+        pType = 'fasting';
+        pDesc = 'Fast 3 Days';
+        break;
+      case 'charity':
+        pType = 'amount';
+        pDesc = 'Give Charity';
+        break;
+      case 'prayer':
+        pType = 'amount'; // technically an action, but we store it as type 'amount' or just rely on desc
+        pDesc = 'Pray 4 Raka\'at';
+        break;
+      case 'custom':
+        pType = 'amount';
+        pDesc = customPenalty;
+        pAmount = customPenalty;
+        break;
     }
 
     await addCovenant(
       {
         title: title.trim(),
         habit_type: dbHabitType,
-        deadline: new Date(deadline).toISOString(), // We might want to combine date+time here strictly speaking, but ISO date string is fine for date-fns parsing usually.
+        deadline: new Date(deadline).toISOString(),
         deadline_time: deadlineTime,
         constraints: JSON.stringify(constraints),
         kaffarah_type: selectedPenalty,
-        kaffarah_amount: customPenalty || pAmount,
+        kaffarah_amount: selectedPenalty === 'custom' ? customPenalty : '',
         signature: userName.trim(),
       },
       {
@@ -98,7 +112,7 @@ export const NewCovenantModal: React.FC = () => {
     setDeadlineTime('23:59');
     setConstraints([]);
     setConstraintInput('');
-    setSelectedPenalty('fasting');
+    setSelectedPenalty('feeding');
     setCustomPenalty('');
     setUserName('');
     setNewCovenantOpen(false);
@@ -299,10 +313,10 @@ export const NewCovenantModal: React.FC = () => {
               <motion.button
                 type="button"
                 onClick={handleSubmit}
-                disabled={!title.trim() || !userName.trim()}
+                disabled={!isFormValid()}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className={`w-full py-4 rounded-arch font-serif font-semibold text-lg transition-all ${title.trim() && userName.trim()
+                className={`w-full py-4 rounded-arch font-serif font-semibold text-lg transition-all ${isFormValid()
                   ? 'bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-md'
                   : 'bg-muted text-muted-foreground cursor-not-allowed'
                   }`}

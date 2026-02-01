@@ -3,7 +3,7 @@
 export type HabitType = 'good' | 'bad';
 export type CovenantStatus = 'active' | 'completed' | 'broken';
 export type LogStatus = 'kept' | 'broken';
-export type PenaltyCategory = 'fasting' | 'charity' | 'prayer' | 'quran' | 'custom';
+export type PenaltyCategory = 'fasting' | 'charity' | 'prayer' | 'feeding' | 'custom';
 export type ThemeType = 'madinah-white' | 'night-qiyam' | 'sandstone';
 export type Language = 'ar' | 'en' | 'fr';
 
