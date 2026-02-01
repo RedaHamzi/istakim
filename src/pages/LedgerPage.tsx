@@ -8,8 +8,8 @@ import { useApp } from '@/contexts/AppContext';
 const LedgerPage: React.FC = () => {
   const { penalties } = useApp();
 
-  const unpaidCount = penalties.filter(p => !p.isPaid).length;
-  const paidCount = penalties.filter(p => p.isPaid).length;
+  const unpaidCount = penalties.filter(p => p.is_paid === 0).length;
+  const paidCount = penalties.filter(p => p.is_paid === 1).length;
 
   return (
     <div className="min-h-screen safe-bottom">

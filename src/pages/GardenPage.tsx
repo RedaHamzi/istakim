@@ -6,12 +6,11 @@ import {
   Filter,
   ChevronDown,
   ChevronUp,
-  Check,
-  X,
   ArrowUp,
   ArrowDown,
   FileSearch
 } from 'lucide-react';
+import { HabitTreeTimeline } from '@/components/garden/HabitTreeTimeline';
 import { useTranslation } from 'react-i18next';
 import { DatabaseService } from '@/services/databaseService';
 import { Covenant, HabitLog } from '@/types';
@@ -337,74 +336,29 @@ const GardenPage: React.FC = () => {
                     </div>
                   </button>
 
-                  {/* Expanded Section - Habit Log Timeline */}
+                  {/* Expanded Section - Habit Log Tree Timeline */}
                   <AnimatePresence>
                     {expandedCovenantId === covenant.id && (
                       <motion.div
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
+                        transition={{ 
+                          duration: 0.3,
+                          ease: [0.4, 0, 0.2, 1]
+                        }}
                         className="overflow-hidden"
                       >
                         <div className="px-4 pb-4 pt-2 border-t border-border/50">
-                          <h4 className="text-sm font-medium text-muted-foreground mb-3">
+                          <h4 className="text-sm font-medium text-muted-foreground mb-3 pl-4">
                             {t('garden.habit_history')}
                           </h4>
 
-                          {/* Loading Logs */}
-                          {loadingLogs === covenant.id && (
-                            <div className="flex items-center gap-2 text-muted-foreground py-4">
-                              <div className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-                              <span className="text-sm">Loading...</span>
-                            </div>
-                          )}
-
-                          {/* Timeline */}
-                          {loadingLogs !== covenant.id && habitLogsMap[covenant.id] && (
-                            <>
-                              {habitLogsMap[covenant.id].length === 0 ? (
-                                <p className="text-sm text-muted-foreground py-2">No logs yet</p>
-                              ) : (
-                                <div className="relative pl-8">
-                                  {/* Vertical Line (The Stem) */}
-                                  <div className="absolute left-[11px] top-2 bottom-2 w-0.5 bg-primary/20" />
-
-                                  {habitLogsMap[covenant.id].map((log, logIndex) => (
-                                    <div key={log.id} className="relative flex items-center justify-between py-3">
-                                      {/* Status Icon (Connected to Stem) */}
-                                      <div className={`absolute left-[-26px] w-6 h-6 rounded-full flex items-center justify-center transition-all ${log.status === 'done'
-                                        ? 'bg-success/20 text-success'
-                                        : 'bg-destructive/20 text-destructive'
-                                        }`}>
-                                        {/* Marker Shadow/Connection point effect */}
-                                        <div className="absolute inset-0 rounded-full border border-current opacity-20" />
-
-                                        {log.status === 'done' ? (
-                                          <Check className="w-3.5 h-3.5 relative z-10" strokeWidth={3} />
-                                        ) : (
-                                          <X className="w-3.5 h-3.5 relative z-10" strokeWidth={3} />
-                                        )}
-                                      </div>
-
-                                      {/* Log Details - Properly Aligned */}
-                                      <div className="flex items-center gap-4 text-sm font-medium">
-                                        <span className="text-foreground">{log.check_date}</span>
-                                        <span className="text-muted-foreground opacity-60">•</span>
-                                        <span className="text-muted-foreground">{log.check_time}</span>
-                                      </div>
-
-                                      {/* Right side status text (optional, but adds to the branch aesthetic) */}
-                                      <div className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${log.status === 'done' ? 'text-success/70 bg-success/5' : 'text-destructive/70 bg-destructive/5'
-                                        }`}>
-                                        {log.status === 'done' ? 'Kept' : 'Broken'}
-                                      </div>
-                                    </div>
-                                  ))}
-                                </div>
-                              )}
-                            </>
-                          )}
+                          {/* Tree Timeline Component */}
+                          <HabitTreeTimeline 
+                            logs={habitLogsMap[covenant.id] || []}
+                            isLoading={loadingLogs === covenant.id}
+                          />
                         </div>
                       </motion.div>
                     )}

@@ -9,8 +9,8 @@ export const DigitalGarden: React.FC = () => {
   const completedCovenants = covenants.filter(c => c.status === 'completed');
 
   // Check if covenant has unpaid penalties
-  const hasUnpaidPenalty = (covenantId: string) =>
-    penalties.some(p => p.covenantId === covenantId && !p.isPaid);
+  const hasUnpaidPenalty = (covenantId: number) =>
+    penalties.some(p => p.covenant_id === covenantId && !p.is_paid);
 
   // Tree SVG component
   const Tree = ({
@@ -99,8 +99,8 @@ export const DigitalGarden: React.FC = () => {
           viewBox="0 0 400 200"
           preserveAspectRatio="xMidYMax meet"
         >
-          {activeCovenants.map((covenant, index) => {
-            const isDormant = hasUnpaidPenalty(covenant.id);
+        {activeCovenants.map((covenant, index) => {
+            const isDormant = hasUnpaidPenalty(Number(covenant.id));
             const xOffset = 50 + (index % 4) * 90;
             const yOffset = index >= 4 ? 20 : 0;
 
