@@ -1,34 +1,73 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Circle, ArrowUp, ArrowDown, ChevronRight } from 'lucide-react';
-import { useStore } from '@/store/store';
+import { useApp } from '@/contexts/AppContext';
 import { useTranslation } from 'react-i18next';
 import { ListModal } from '../shared/ListModal';
+import { ChecklistActionModal } from './ChecklistActionModal';
+import { CovenantDetailsModal } from '../covenant/CovenantDetailsModal';
+import { Covenant } from '@/types';
 
 export const DailyChecklist: React.FC = () => {
   const { t } = useTranslation();
-  const { covenants, todayLogs, refreshTodayLogs, logHabit } = useStore();
+  const { covenants, todayChecklist, logHabit } = useApp();
   const [isListOpen, setIsListOpen] = useState(false);
 
-  useEffect(() => {
-    refreshTodayLogs();
-  }, [refreshTodayLogs]);
+  // Modal States
+  const [selectedCovenant, setSelectedCovenant] = useState<Covenant | null>(null);
+  const [isActionModalOpen, setIsActionModalOpen] = useState(false);
+  const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
 
-  const tasksWithDetails = covenants.map(covenant => {
-    const status = todayLogs[covenant.id];
-    const isCompleted = status === 'completed';
+  // Filter covenants for today: Active AND Not Expired (Deadline check handled in AppContext load mostly, but let's be safe visually)
+  // Actually context `loadData` filters 'active'. 
+  // We strictly follow: "Display ONLY covenants where status == 'active' AND currentDateTime <= deadline_date + deadline_time."
+  // Since context handles 'active' filter, we just check deadline here if needed or assume context list is correct.
+  // Context `loadData` DOES fetch only 'active'.
+
+  const activeTasks = covenants.filter(c => {
+    if (!c.deadline_date) return true;
+    // Strict check (though AppContext expiry check might have run, visuals should be instant)
+    const deadline = new Date(c.deadline_date);
+    if (c.deadline_time) {
+      const [h, m] = c.deadline_time.split(':').map(Number);
+      deadline.setHours(h, m, 0, 0);
+    } else {
+      deadline.setHours(23, 59, 59, 999);
+    }
+    return new Date() <= deadline;
+  });
+
+  const tasksWithDetails = activeTasks.map(covenant => {
+    const isCompleted = todayChecklist.some(t => t.id === covenant.id && t.completed);
     return { ...covenant, completed: isCompleted };
   });
 
   const completedCount = tasksWithDetails.filter(t => t.completed).length;
   const displayedTasks = tasksWithDetails.slice(0, 4);
 
-  const handleToggle = async (covenantId: number, currentStatus: boolean) => {
-    if (!currentStatus) {
-      await logHabit(covenantId, 'completed');
-    } else {
-      console.log('Already completed');
+  const handleTaskClick = (covenant: Covenant, isCompleted: boolean) => {
+    if (isCompleted) return; // Already done, maybe uncheck logic later? For now, nothing.
+    setSelectedCovenant(covenant);
+    setIsActionModalOpen(true);
+  };
+
+  const handleDone = async () => {
+    if (selectedCovenant) {
+      await logHabit(selectedCovenant.id, 'done');
+      setIsActionModalOpen(false);
     }
+  };
+
+  const handleBreak = async () => {
+    if (selectedCovenant) {
+      await logHabit(selectedCovenant.id, 'broken');
+      setIsActionModalOpen(false);
+    }
+  };
+
+  const handleSeeMore = () => {
+    setIsActionModalOpen(false);
+    setIsDetailsModalOpen(true);
   };
 
   const renderTaskItem = (task: typeof tasksWithDetails[0], index: number) => (
@@ -41,7 +80,7 @@ export const DailyChecklist: React.FC = () => {
       transition={{ delay: index * 0.05 }}
       className={`flex items-center gap-3 p-3 rounded-lg transition-colors cursor-pointer ${task.completed ? 'bg-success/5' : 'hover:bg-muted/50'
         } ${index !== tasksWithDetails.length - 1 ? 'mb-2' : ''}`}
-      onClick={() => handleToggle(task.id, task.completed)}
+      onClick={() => handleTaskClick(task, task.completed)}
     >
       <motion.div
         initial={false}
@@ -75,16 +114,16 @@ export const DailyChecklist: React.FC = () => {
         </p>
       </div>
 
-      <div className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${task.habit_type === 'daily'
+      <div className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${task.habit_type === 'gain'
         ? 'bg-success/10 text-success'
         : 'bg-secondary/10 text-secondary'
         }`}>
-        {task.habit_type === 'daily' ? (
+        {task.habit_type === 'gain' ? (
           <ArrowUp className="w-3 h-3" />
         ) : (
           <ArrowDown className="w-3 h-3" />
         )}
-        {task.habit_type === 'daily' ? 'Build' : 'Break'}
+        {task.habit_type === 'gain' ? 'Build' : 'Break'}
       </div>
     </motion.div>
   );
@@ -122,6 +161,7 @@ export const DailyChecklist: React.FC = () => {
         )}
       </div>
 
+      {/* Full List Modal */}
       <ListModal
         isOpen={isListOpen}
         onClose={() => setIsListOpen(false)}
@@ -131,6 +171,26 @@ export const DailyChecklist: React.FC = () => {
           {tasksWithDetails.map((task, index) => renderTaskItem(task, index))}
         </div>
       </ListModal>
+
+      {/* Action Modal */}
+      <ChecklistActionModal
+        isOpen={isActionModalOpen}
+        onClose={() => setIsActionModalOpen(false)}
+        covenant={selectedCovenant}
+        onDone={handleDone}
+        onBreak={handleBreak}
+        onSeeMore={handleSeeMore}
+      />
+
+      {/* Details Modal */}
+      <AnimatePresence>
+        {isDetailsModalOpen && selectedCovenant && (
+          <CovenantDetailsModal
+            covenant={selectedCovenant}
+            onClose={() => setIsDetailsModalOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 };

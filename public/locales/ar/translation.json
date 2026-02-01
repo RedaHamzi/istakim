@@ -4,7 +4,15 @@
         "days_left": "الأيام المتبقية",
         "today_checklist": "قائمة اليوم",
         "no_habits": "لا يوجد عهود بعد. ابدأ عهداً جديداً!",
+        "no_covenants": "لا توجد عهود نشطة. أنشئ أول عهد لك لتبدأ رحلتك.",
         "add_covenant": "عهد جديد",
+        "add_new": "إضافة جديد",
+        "checklist": {
+            "action_prompt": "ماذا تريد أن تفعل مع هذا العهد؟",
+            "mark_done": "تم",
+            "i_break_it": "أخلفت العهد",
+            "see_details": "عرض التفاصيل"
+        },
         "daily_balance": {
             "title": "الميزان اليومي",
             "start": "اليوم في بدايته. اعقد نيتك وابدأ.",
@@ -25,6 +33,7 @@
         "deadline": "الموعد النهائي",
         "kaffarah_label": "الكفارة",
         "kaffarah_desc": "ماذا ستقدم إذا أخلفت وعدك؟",
+        "create_button": "إنشاء عهد جديد",
         "penalty_types": {
             "amount": "تصدق بصدقة",
             "feeding": "إطعام 10 مساكين",

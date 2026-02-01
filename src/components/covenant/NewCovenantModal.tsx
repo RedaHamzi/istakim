@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles, ArrowUp, ArrowDown, Calendar, AlertTriangle, PenTool, Plus, Clock, Tag } from 'lucide-react';
+import { X, Sparkles, ArrowUp, ArrowDown, Calendar, AlertTriangle, PenTool, Plus, Tag, Clock } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
 import { HabitType, PenaltyCategory } from '@/types';
 import { addDays, format } from 'date-fns';
-import { useStore } from '@/store/store';
 import { useTranslation } from 'react-i18next';
 
 const penaltyOptions: { category: PenaltyCategory; labelKey: string; icon: string }[] = [
@@ -17,12 +16,10 @@ const penaltyOptions: { category: PenaltyCategory; labelKey: string; icon: strin
 
 export const NewCovenantModal: React.FC = () => {
   const { t } = useTranslation();
-  const { isNewCovenantOpen, setNewCovenantOpen } = useApp();
-  const addCovenant = useStore((state) => state.addCovenant);
+  const { isNewCovenantOpen, setNewCovenantOpen, addCovenant } = useApp();
 
   const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [habitType, setHabitType] = useState<HabitType>('good');
+  const [habitType, setHabitType] = useState<HabitType>('gain');
   const [deadline, setDeadline] = useState(format(addDays(new Date(), 30), 'yyyy-MM-dd'));
   const [deadlineTime, setDeadlineTime] = useState('23:59');
 
@@ -33,6 +30,7 @@ export const NewCovenantModal: React.FC = () => {
   const [selectedPenalty, setSelectedPenalty] = useState<PenaltyCategory>('feeding');
   const [customPenalty, setCustomPenalty] = useState('');
   const [userName, setUserName] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleAddConstraint = () => {
     if (constraintInput.trim()) {
@@ -53,69 +51,56 @@ export const NewCovenantModal: React.FC = () => {
 
   const handleSubmit = async () => {
     if (!isFormValid()) return;
+    setIsSubmitting(true);
 
-    // Map UI types to DB types
-    const dbHabitType = habitType === 'good' ? 'daily' : 'stop';
+    try {
+      // Determine penalty string
+      let penaltyText = '';
 
-    // Determine penalty type and amount/desc
-    let pType: 'amount' | 'feeding' | 'fasting' = 'amount';
-    let pAmount = '';
-    let pDesc = '';
+      switch (selectedPenalty) {
+        case 'feeding':
+          penaltyText = t('covenant.penalty_types.feeding');
+          break;
+        case 'fasting':
+          penaltyText = t('covenant.penalty_types.fasting');
+          break;
+        case 'charity':
+          penaltyText = `${t('covenant.penalty_types.amount')} (10)`;
+          break;
+        case 'prayer':
+          penaltyText = t('covenant.penalty_types.prayer');
+          break;
+        case 'custom':
+          penaltyText = customPenalty;
+          break;
+      }
 
-    switch (selectedPenalty) {
-      case 'feeding':
-        pType = 'feeding';
-        pDesc = 'Feed 10 Masakine';
-        break;
-      case 'fasting':
-        pType = 'fasting';
-        pDesc = 'Fast 3 Days';
-        break;
-      case 'charity':
-        pType = 'amount';
-        pDesc = 'Give Charity';
-        break;
-      case 'prayer':
-        pType = 'amount'; // technically an action, but we store it as type 'amount' or just rely on desc
-        pDesc = 'Pray 4 Raka\'at';
-        break;
-      case 'custom':
-        pType = 'amount';
-        pDesc = customPenalty;
-        pAmount = customPenalty;
-        break;
-    }
-
-    await addCovenant(
-      {
+      await addCovenant({
         title: title.trim(),
-        habit_type: dbHabitType,
-        deadline: new Date(deadline).toISOString(),
+        habit_type: habitType,
+        deadline_date: new Date(deadline).toISOString(),
         deadline_time: deadlineTime,
         constraints: JSON.stringify(constraints),
-        kaffarah_type: selectedPenalty,
-        kaffarah_amount: selectedPenalty === 'custom' ? customPenalty : '',
+        penalty: penaltyText,
         signature: userName.trim(),
-      },
-      {
-        description: pDesc,
-        type: pType,
-        amount: pAmount
-      }
-    );
+      });
 
-    // Reset form
-    setTitle('');
-    setDescription('');
-    setHabitType('good');
-    setDeadline(format(addDays(new Date(), 30), 'yyyy-MM-dd'));
-    setDeadlineTime('23:59');
-    setConstraints([]);
-    setConstraintInput('');
-    setSelectedPenalty('feeding');
-    setCustomPenalty('');
-    setUserName('');
-    setNewCovenantOpen(false);
+      // Reset form
+      setTitle('');
+      setHabitType('gain');
+      setDeadline(format(addDays(new Date(), 30), 'yyyy-MM-dd'));
+      setDeadlineTime('23:59');
+      setConstraints([]);
+      setConstraintInput('');
+      setSelectedPenalty('feeding');
+      setCustomPenalty('');
+      setUserName('');
+      setNewCovenantOpen(false);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -140,7 +125,7 @@ export const NewCovenantModal: React.FC = () => {
             className="fixed inset-x-0 bottom-0 z-50 max-h-[90vh] overflow-y-auto rounded-t-arch-xl bg-card shadow-lg"
           >
             {/* Header */}
-            <div className="sticky top-0 bg-card/95 backdrop-blur-sm border-b border-border px-4 py-4 flex items-center justify-between">
+            <div className="sticky top-0 bg-card/95 backdrop-blur-sm border-b border-border px-4 py-4 flex items-center justify-between z-10">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-secondary" />
                 <h2 className="text-xl font-serif font-semibold text-foreground">{t('home.add_covenant')}</h2>
@@ -191,7 +176,7 @@ export const NewCovenantModal: React.FC = () => {
                   </button>
                 </div>
 
-                {/* Constraints Tags - Fixed wrapping logic */}
+                {/* Constraints Tags */}
                 <div className="flex flex-wrap gap-2">
                   {constraints.map((c, i) => (
                     <span key={i} className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary/10 text-secondary text-sm border border-secondary/20 max-w-full">
@@ -205,7 +190,6 @@ export const NewCovenantModal: React.FC = () => {
                 </div>
               </div>
 
-
               {/* Section 2: Type Toggle */}
               <div>
                 <label className="block text-sm font-medium text-muted-foreground mb-2">
@@ -214,8 +198,8 @@ export const NewCovenantModal: React.FC = () => {
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
-                    onClick={() => setHabitType('good')}
-                    className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-all ${habitType === 'good'
+                    onClick={() => setHabitType('gain')}
+                    className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-all ${habitType === 'gain'
                       ? 'border-success bg-success/10 text-success'
                       : 'border-border bg-card text-muted-foreground hover:border-success/50'
                       }`}
@@ -225,8 +209,8 @@ export const NewCovenantModal: React.FC = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setHabitType('bad')}
-                    className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-all ${habitType === 'bad'
+                    onClick={() => setHabitType('stop')}
+                    className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-all ${habitType === 'stop'
                       ? 'border-secondary bg-secondary/10 text-secondary'
                       : 'border-border bg-card text-muted-foreground hover:border-secondary/50'
                       }`}
@@ -313,15 +297,15 @@ export const NewCovenantModal: React.FC = () => {
               <motion.button
                 type="button"
                 onClick={handleSubmit}
-                disabled={!isFormValid()}
+                disabled={!isFormValid() || isSubmitting}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className={`w-full py-4 rounded-arch font-serif font-semibold text-lg transition-all ${isFormValid()
+                className={`w-full py-4 rounded-arch font-serif font-semibold text-lg transition-all ${isFormValid() && !isSubmitting
                   ? 'bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-md'
                   : 'bg-muted text-muted-foreground cursor-not-allowed'
                   }`}
               >
-                ✨ {t('covenant.sign_button')} ✨
+                {isSubmitting ? '✨ Saving... ✨' : `✨ ${t('covenant.sign_button')} ✨`}
               </motion.button>
             </div>
           </motion.div>

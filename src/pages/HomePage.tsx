@@ -9,8 +9,7 @@ import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { getHijriDate } from '@/services/hijriService';
 import ayahs from '@/data/ayahs.json';
 import { format } from 'date-fns';
-import { Covenant } from '@/store/store';
-import { useStore } from '@/store/store';
+import { Covenant } from '@/types';
 
 const HomePage: React.FC = () => {
   const today = new Date();

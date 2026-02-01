@@ -60,71 +60,46 @@ export class DatabaseService {
   private async createSchema(): Promise<void> {
     if (!this.db) return;
 
+    // Note: Do NOT drop tables in production - this causes data loss!
+    // Only use CREATE TABLE IF NOT EXISTS to preserve existing data.
+
     const schema = `
       CREATE TABLE IF NOT EXISTS covenants (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
         habit_type TEXT NOT NULL, -- 'gain', 'stop'
-        deadline TEXT, -- ISO Date string
+        deadline_date TEXT, -- ISO Date string
         deadline_time TEXT, -- HH:mm string
         constraints TEXT, -- JSON string
-        kaffarah_type TEXT,
-        kaffarah_amount TEXT,
+        penalty TEXT,
         signature TEXT,
+        streak_count INTEGER DEFAULT 0,
+        status TEXT DEFAULT 'active', -- 'completed','broken','active'
         created_at TEXT DEFAULT CURRENT_TIMESTAMP
-      );
-
-      CREATE TABLE IF NOT EXISTS penalty_definitions (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        covenant_id INTEGER NOT NULL,
-        description TEXT,
-        type TEXT, -- 'amount', 'feeding', 'fasting'
-        amount TEXT,
-        FOREIGN KEY(covenant_id) REFERENCES covenants(id) ON DELETE CASCADE
       );
 
       CREATE TABLE IF NOT EXISTS penalty_ledger (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         covenant_id INTEGER NOT NULL,
-        penalty_def_id INTEGER NOT NULL,
+        penalty TEXT NOT NULL,
         date_incurred TEXT NOT NULL,
-        is_paid INTEGER DEFAULT 0, -- 0 or 1
+        is_paid INTEGER DEFAULT 0,
         paid_date TEXT,
-        FOREIGN KEY(covenant_id) REFERENCES covenants(id),
-        FOREIGN KEY(penalty_def_id) REFERENCES penalty_definitions(id)
+        FOREIGN KEY(covenant_id) REFERENCES covenants(id)
       );
 
       CREATE TABLE IF NOT EXISTS habit_logs (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         covenant_id INTEGER NOT NULL,
-        completion_date TEXT NOT NULL,
-        status TEXT, -- 'completed', 'failed'
+        check_date TEXT NOT NULL, -- ISO format DD/MM/YYYY
+        check_time TEXT NOT NULL, -- HH:MM
+        status TEXT, -- 'done', 'broken'
         FOREIGN KEY(covenant_id) REFERENCES covenants(id)
       );
     `;
 
     await this.db.execute(schema);
-
-    // Attempt to add columns if they don't exist (migrations)
-    try {
-      await this.db.execute("ALTER TABLE covenants ADD COLUMN constraints TEXT;");
-    } catch (e) {
-      // Column likely exists
-    }
-
-    try {
-      await this.db.execute("ALTER TABLE covenants ADD COLUMN deadline_time TEXT;");
-    } catch (e) {
-      // Column likely exists
-    }
-
-    try {
-      await this.db.execute("ALTER TABLE covenants ADD COLUMN signature TEXT;");
-    } catch (e) {
-      // Column likely exists
-    }
-
-    console.log('Schema created/verified');
+    console.log('Schema created (New Structure)');
   }
 
   private async seedDatabase(): Promise<void> {
@@ -138,34 +113,21 @@ export class DatabaseService {
 
     // Seed "Daily Ayah"
     const insertCovenant = `
-      INSERT INTO covenants (title, habit_type, deadline, deadline_time, constraints, kaffarah_type, kaffarah_amount, signature, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+      INSERT INTO covenants (title, habit_type, deadline_date, deadline_time, constraints, penalty, signature, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?);
     `;
 
-    // We can use run() or query()
     // Using run for insert
-    const res = await this.db.run(insertCovenant, [
+    await this.db.run(insertCovenant, [
       'Daily Ayah',
-      'daily',
+      'gain',
       null,
       null,
       '[]',
-      'charity',
-      '10',
+      'Give Charity (10)',
       'System',
       new Date().toISOString()
     ]);
-
-    // Assuming changes.lastId gives us the ID
-    const covenantId = res.changes?.lastId;
-
-    if (covenantId) {
-      const insertPenalty = `
-        INSERT INTO penalty_definitions (covenant_id, description, type, amount)
-        VALUES (?, ?, ?, ?);
-      `;
-      await this.db.run(insertPenalty, [covenantId, 'Missed daily ayah', 'amount', '10']);
-    }
 
     console.log('Database seeded');
     await this.save();

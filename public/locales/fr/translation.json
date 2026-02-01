@@ -4,7 +4,15 @@
         "days_left": "Jours restants",
         "today_checklist": "Liste d'aujourd'hui",
         "no_habits": "Pas encore d'habitudes. Commencez un nouveau pacte !",
+        "no_covenants": "Aucun pacte actif. Créez votre premier pacte pour commencer votre parcours.",
         "add_covenant": "Nouveau Pacte",
+        "add_new": "Ajouter",
+        "checklist": {
+            "action_prompt": "Que voulez-vous faire avec ce pacte ?",
+            "mark_done": "Terminé",
+            "i_break_it": "Je l'ai rompu",
+            "see_details": "Voir les détails"
+        },
         "daily_balance": {
             "title": "La Balance Quotidienne",
             "start": "La journée est jeune. Placez votre intention et commencez.",
@@ -25,6 +33,7 @@
         "deadline": "Date limite",
         "kaffarah_label": "Kaffarah (Pénalité)",
         "kaffarah_desc": "Qu'offrirez-vous si vous rompez cette promesse ?",
+        "create_button": "Créer un nouveau pacte",
         "penalty_types": {
             "amount": "Donner une aumône",
             "feeding": "Nourrir 10 pauvres",

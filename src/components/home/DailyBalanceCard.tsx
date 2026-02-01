@@ -1,31 +1,26 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useStore } from '@/store/store';
+import { useApp } from '@/contexts/AppContext';
 import { Flame, CheckCircle, Scale } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const DailyBalanceCard: React.FC = () => {
     const { t } = useTranslation();
-    const covenants = useStore((state) => state.covenants);
-    const todayLogs = useStore((state) => state.todayLogs);
+    const { covenants, todayChecklist } = useApp();
+
+    const totalTasks = covenants.length;
+    // Count completed tasks from todayChecklist where ID matches active covenants (though todayChecklist is derived from active)
+    const completedTasks = todayChecklist.filter(t => t.completed).length;
 
     // Filter only active habits logic if needed. For now assuming all covenants count.
     // Or maybe only 'daily' habits? User said "Tasks remaining", implying habits to be done today.
-    // Assuming all covenants are trackable daily for now, or filter by habit_type if needed.
-    // Actually covenants have habit_type 'daily', 'weekly', 'stop', 'once'.
-    // 'stop' habits might not be "completeable" in the same way, but usually imply checking in at end of day?
-    // Let's assume all covenants contribute to the "tasks".
 
-    const totalTasks = covenants.length;
-    const completedTasks = covenants.filter(c => todayLogs[c.id] === 'completed').length;
-    // If we want to count 'stop' habits as completed if not failed?
-    // For now, let's stick to explicit 'completed' status in logs.
 
     const remaining = totalTasks - completedTasks;
     const progress = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
 
     // Total Streak calculation (sum of all streaks)
-    const totalStreak = covenants.reduce((acc, curr) => acc + (curr.streakCount || 0), 0);
+    const totalStreak = covenants.reduce((acc, curr) => acc + (curr.streak_count || 0), 0);
 
     let message = t('home.daily_balance.start');
     if (completedTasks > 0 && completedTasks < totalTasks) {

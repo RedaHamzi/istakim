@@ -1,6 +1,6 @@
 // Istakim Types
 
-export type HabitType = 'good' | 'bad';
+export type HabitType = 'gain' | 'stop';
 export type CovenantStatus = 'active' | 'completed' | 'broken';
 export type LogStatus = 'kept' | 'broken';
 export type PenaltyCategory = 'fasting' | 'charity' | 'prayer' | 'feeding' | 'custom';
@@ -8,19 +8,23 @@ export type ThemeType = 'madinah-white' | 'night-qiyam' | 'sandstone';
 export type Language = 'ar' | 'en' | 'fr';
 
 export interface Covenant {
-  id: string;
+  id: number;
   title: string;
   description?: string;
-  habitType: HabitType;
-  startDate: Date;
-  deadline: Date;
+  habit_type: HabitType;
+  created_at: string;
+  deadline_date?: string;
+  deadline_time?: string;
   status: CovenantStatus;
-  streakCount: number;
+  streak_count: number;
+  penalty?: string;
+  constraints?: string;
+  signature?: string;
 }
 
 export interface PenaltyDefinition {
-  id: string;
-  covenantId: string;
+  id: number;
+  covenant_id: number;
   category: PenaltyCategory;
   targetValue: string;
   unit: string;
@@ -29,20 +33,20 @@ export interface PenaltyDefinition {
 
 export interface PenaltyLedgerEntry {
   id: number;
-  covenantId: string;
-  definitionId: string;
-  isPaid: boolean;
-  brokenDate: Date | null;
-  paidDate: Date | null;
-  covenant?: Covenant;
-  definition?: PenaltyDefinition;
+  covenant_id: number;
+  penalty: string;
+  date_incurred: string;
+  is_paid: number; // 0 or 1
+  paid_date?: string;
+  covenant_title?: string;
 }
 
 export interface HabitLog {
   id: number;
-  covenantId: string;
-  logDate: Date;
-  logStatus: LogStatus;
+  covenant_id: number;
+  check_date: string;
+  check_time: string;
+  status: 'done' | 'broken';
 }
 
 export interface DailyAyah {

@@ -6,9 +6,9 @@ import { format } from 'date-fns';
 
 export const CompletedHonors: React.FC = () => {
   const { covenants } = useApp();
-  
+
   // For demo, show covenants as "completed" honors
-  const completedCovenants = covenants.filter(c => c.streakCount >= 25);
+  const completedCovenants = covenants.filter(c => c.streak_count >= 25);
 
   return (
     <div className="bg-card rounded-arch p-4 shadow-md border border-border/50">
@@ -35,12 +35,12 @@ export const CompletedHonors: React.FC = () => {
                 <div className="flex items-center gap-2 mt-0.5">
                   <Calendar className="w-3 h-3 text-muted-foreground" />
                   <span className="text-xs text-muted-foreground">
-                    Started {format(new Date(covenant.startDate), 'MMM d, yyyy')}
+                    Started {format(new Date(covenant.created_at), 'MMM d, yyyy')}
                   </span>
                 </div>
               </div>
               <div className="text-right">
-                <span className="text-lg font-bold text-success">{covenant.streakCount}</span>
+                <span className="text-lg font-bold text-success">{covenant.streak_count}</span>
                 <p className="text-xs text-muted-foreground">days</p>
               </div>
             </motion.div>

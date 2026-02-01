@@ -4,7 +4,15 @@
         "days_left": "Days Left",
         "today_checklist": "Today's Checklist",
         "no_habits": "No habits yet. Start a new covenant!",
+        "no_covenants": "No active covenants. Create your first covenant to begin your journey.",
         "add_covenant": "New Covenant",
+        "add_new": "Add New",
+        "checklist": {
+            "action_prompt": "What would you like to do with this covenant?",
+            "mark_done": "Done",
+            "i_break_it": "I Break It",
+            "see_details": "See Details"
+        },
         "daily_balance": {
             "title": "The Daily Balance",
             "start": "The day is young. Set your intention and begin.",
@@ -25,6 +33,7 @@
         "deadline": "Deadline",
         "kaffarah_label": "Kaffarah (Penalty)",
         "kaffarah_desc": "What will you offer if you break this promise?",
+        "create_button": "Create New Promise",
         "penalty_types": {
             "amount": "Give Charity",
             "feeding": "Feed 10 Masakine",

@@ -1,20 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { AlertCircle, CheckCircle2, Clock, Hand } from 'lucide-react';
-import { useStore } from '@/store/store';
+import { CheckCircle2, Clock, Hand } from 'lucide-react';
+import { useApp } from '@/contexts/AppContext';
 import { format } from 'date-fns';
 
 export const PendingPenalties: React.FC = () => {
-  const { penalties, fulfillPenalty, refreshPenalties } = useStore();
+  const { penalties, fulfillPenalty } = useApp();
   const [holdingId, setHoldingId] = useState<number | null>(null);
   const [holdProgress, setHoldProgress] = useState(0);
 
-  useEffect(() => {
-    refreshPenalties();
-  }, [refreshPenalties]);
-
-  const unpaidPenalties = penalties; // Store already filters for unpaid in simple fetch, or we filter here if store has all. 
-  // Implementation in store returns `WHERE pl.is_paid = 0`, so all are unpaid.
+  const unpaidPenalties = penalties;
 
   const handleHoldStart = (id: number) => {
     setHoldingId(id);
@@ -46,11 +41,20 @@ export const PendingPenalties: React.FC = () => {
     setHoldProgress(0);
   };
 
-  // Map store types to icons
+  // Map store types to icons - Note: Penalty type isn't in DB schema yet, just 'penalty' text. 
+  // We'll use a generic icon or try to guess from text if needed, or just default.
   const penaltyIcons: Record<string, string> = {
     fasting: '🌙',
     amount: '💝',
     feeding: '🤲',
+  };
+
+  const getIcon = (text: string) => {
+    const lower = text.toLowerCase();
+    if (lower.includes('fasting') || lower.includes('sawm')) return '🌙';
+    if (lower.includes('charity') || lower.includes('sadaqah') || lower.includes('money')) return '💝';
+    if (lower.includes('feed') || lower.includes('food')) return '🤲';
+    return '⚠️';
   };
 
   return (
@@ -68,7 +72,7 @@ export const PendingPenalties: React.FC = () => {
           >
             <div className="flex items-start gap-3">
               <div className="w-12 h-12 rounded-full bg-destructive/10 flex items-center justify-center flex-shrink-0 text-2xl">
-                {penalty.type ? penaltyIcons[penalty.type] || '⚠️' : '⚠️'}
+                {getIcon(penalty.penalty)}
               </div>
 
               <div className="flex-1 min-w-0">
@@ -76,7 +80,7 @@ export const PendingPenalties: React.FC = () => {
                   {penalty.covenant_title || 'Unknown Covenant'}
                 </p>
                 <p className="text-sm text-muted-foreground mt-0.5">
-                  {penalty.description || 'Penalty required'}
+                  {penalty.penalty || 'Penalty required'}
                 </p>
 
                 {penalty.date_incurred && (
