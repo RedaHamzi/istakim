@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Istakim</string>
+    <string name="title_activity_main">Istakim</string>
+    <string name="package_name">com.istakim.app</string>
+    <string name="custom_url_scheme">com.istakim.app</string>
+</resources>
