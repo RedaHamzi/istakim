@@ -45,7 +45,7 @@ export const CovenantDetailsModal: React.FC<CovenantDetailsModalProps> = ({ isOp
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: '100%' }}
                         transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-                        className="fixed inset-x-0 bottom-0 z-50 max-h-[90vh] overflow-y-auto rounded-t-arch-xl bg-card shadow-lg"
+                        className="fixed inset-x-0 bottom-0 z-[100] max-h-[90vh] overflow-y-auto rounded-t-arch-xl bg-card shadow-lg"
                     >
                         {/* Header */}
                         <div className="sticky top-0 bg-card/95 backdrop-blur-sm border-b border-border px-4 py-4 flex items-center justify-between z-10">
@@ -72,7 +72,7 @@ export const CovenantDetailsModal: React.FC<CovenantDetailsModalProps> = ({ isOp
                                     </h3>
                                     <div className="flex flex-wrap gap-2">
                                         {constraints.map((c, i) => (
-                                            <span key={i} className="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium border border-primary/20">
+                                            <span key={i} className="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium border border-primary/20 break-words max-w-full">
                                                 {c}
                                             </span>
                                         ))}
@@ -123,11 +123,22 @@ export const CovenantDetailsModal: React.FC<CovenantDetailsModalProps> = ({ isOp
                                     <span className="text-sm font-bold">{t('covenant.kaffarah_label')}</span>
                                 </div>
                                 <p className="text-foreground font-medium">
-                                    {covenant.kaffarah_type === 'fasting'
-                                        ? `Fast 1 Day`
-                                        : covenant.kaffarah_amount
-                                            ? `Give ${covenant.kaffarah_amount} in charity`
-                                            : covenant.kaffarah_type}
+                                    {(() => {
+                                        switch (covenant.kaffarah_type) {
+                                            case 'custom':
+                                                return covenant.kaffarah_amount;
+                                            case 'charity':
+                                                return `Give ${covenant.kaffarah_amount} in charity`;
+                                            case 'fasting':
+                                                return t('covenant.penalty_types.fasting');
+                                            case 'prayer':
+                                                return t('covenant.penalty_types.feeding'); // 'prayer' maps to feeding in creation
+                                            case 'quran':
+                                                return 'Read Quran';
+                                            default:
+                                                return covenant.kaffarah_amount || covenant.kaffarah_type;
+                                        }
+                                    })()}
                                 </p>
                             </div>
 
@@ -136,7 +147,7 @@ export const CovenantDetailsModal: React.FC<CovenantDetailsModalProps> = ({ isOp
                                 <div className="flex items-center justify-end gap-2 opacity-80">
                                     <PenTool className="w-4 h-4 text-muted-foreground" />
                                     <span className="font-serif italic text-lg text-foreground">
-                                        Signed by User
+                                        {covenant.signature || 'Anonymous'}
                                     </span>
                                 </div>
                             </div>

@@ -70,6 +70,7 @@ export class DatabaseService {
         constraints TEXT, -- JSON string
         kaffarah_type TEXT,
         kaffarah_amount TEXT,
+        signature TEXT,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP
       );
 
@@ -117,6 +118,12 @@ export class DatabaseService {
       // Column likely exists
     }
 
+    try {
+      await this.db.execute("ALTER TABLE covenants ADD COLUMN signature TEXT;");
+    } catch (e) {
+      // Column likely exists
+    }
+
     console.log('Schema created/verified');
   }
 
@@ -131,8 +138,8 @@ export class DatabaseService {
 
     // Seed "Daily Ayah"
     const insertCovenant = `
-      INSERT INTO covenants (title, habit_type, deadline, deadline_time, constraints, kaffarah_type, kaffarah_amount, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+      INSERT INTO covenants (title, habit_type, deadline, deadline_time, constraints, kaffarah_type, kaffarah_amount, signature, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
     `;
 
     // We can use run() or query()
@@ -145,6 +152,7 @@ export class DatabaseService {
       '[]',
       'charity',
       '10',
+      'System',
       new Date().toISOString()
     ]);
 

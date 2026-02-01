@@ -8,7 +8,7 @@ export const getHijriDate = async (): Promise<string | null> => {
         const year = date.getFullYear();
         const formattedDate = `${day}-${month}-${year}`;
 
-        const response = await fetch(`https://api.aladhan.com/v1/gregorianToHijri/${formattedDate}`);
+        const response = await fetch(`https://api.aladhan.com/v1/gregorianToHijri?date=${formattedDate}`);
         if (!response.ok) {
             throw new Error('Failed to fetch Hijri date');
         }

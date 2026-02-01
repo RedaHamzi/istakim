@@ -11,10 +11,8 @@
         "title_placeholder": "ex: Lire le Coran, Jeûner le lundi",
         "habit_type": "Type d'habitude",
         "types": {
-            "daily": "Quotidien",
-            "weekly": "Hebdomadaire",
-            "stop": "Arrêter une habitude",
-            "once": "Une fois"
+            "gain": "Faire une bonne chose",
+            "stop": "Arrêter une mauvaise chose"
         },
         "deadline": "Date limite",
         "kaffarah_label": "Kaffarah (Pénalité)",

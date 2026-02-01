@@ -81,6 +81,7 @@ export const NewCovenantModal: React.FC = () => {
         constraints: JSON.stringify(constraints),
         kaffarah_type: selectedPenalty,
         kaffarah_amount: customPenalty || pAmount,
+        signature: userName.trim(),
       },
       {
         description: pDesc,
@@ -237,11 +238,11 @@ export const NewCovenantModal: React.FC = () => {
                     className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                   />
                   <input
-                      type="time"
-                      value={deadlineTime}
-                      onChange={(e) => setDeadlineTime(e.target.value)}
-                      className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
-                    />
+                    type="time"
+                    value={deadlineTime}
+                    onChange={(e) => setDeadlineTime(e.target.value)}
+                    className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                  />
                 </div>
               </div>
 

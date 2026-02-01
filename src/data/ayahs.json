@@ -1,92 +1,128 @@
 [
     {
-        "text_ar": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-        "text_en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
-        "surah": "Al-Fatiha",
-        "number": 1
+        "text_ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+        "text_en": "O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.",
+        "surah": "Al-Baqarah",
+        "number": 153
     },
     {
-        "text_ar": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
-        "text_en": "All praise is due to Allah, Lord of the worlds.",
-        "surah": "Al-Fatiha",
-        "number": 2
+        "text_ar": "وَلَنَبْلُوَنَّكُمْ بِشَيْءٍ مِنَ الْخَوْفِ وَالْجُوعِ وَنَقْصٍ مِنَ الْأَمْوَالِ وَالْأَنْفُسِ وَالثَّمَرَاتِ ۗ وَبَشِّرِ الصَّابِرِينَ",
+        "text_en": "And We will surely test you with something of fear and hunger and a loss of wealth and lives and fruits, but give good tidings to the patient.",
+        "surah": "Al-Baqarah",
+        "number": 155
     },
     {
-        "text_ar": "الرَّحْمَٰنِ الرَّحِيمِ",
-        "text_en": "The Entirely Merciful, the Especially Merciful.",
-        "surah": "Al-Fatiha",
-        "number": 3
+        "text_ar": "كَمْ مِنْ فِئَةٍ قَلِيلَةٍ غَلَبَتْ فِئَةً كَثِيرَةً بِإِذْنِ اللَّهِ ۗ وَاللَّهُ مَعَ الصَّابِرِينَ",
+        "text_en": "How many a small company has overcome a large company by permission of Allah. And Allah is with the patient.",
+        "surah": "Al-Baqarah",
+        "number": 249
     },
     {
-        "text_ar": "مَالِكِ يَوْمِ الدِّينِ",
-        "text_en": "Sovereign of the Day of Recompense.",
-        "surah": "Al-Fatiha",
-        "number": 4
+        "text_ar": "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ",
+        "text_en": "So do not weaken and do not grieve, and you will be superior if you are [true] believers.",
+        "surah": "Ali 'Imran",
+        "number": 139
     },
     {
-        "text_ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
-        "text_en": "It is You we worship and You we ask for help.",
-        "surah": "Al-Fatiha",
+        "text_ar": "وَاللَّهُ يُحِبُّ الصَّابِرِينَ",
+        "text_en": "And Allah loves the patient.",
+        "surah": "Ali 'Imran",
+        "number": 146
+    },
+    {
+        "text_ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا اصْبِرُوا وَصَابِرُوا وَرَابِطُوا وَاتَّقُوا اللَّهَ لَعَلَّكُمْ تُفْلِحُونَ",
+        "text_en": "O you who have believed, persevere and endure and remain stationed and fear Allah that you may be successful.",
+        "surah": "Ali 'Imran",
+        "number": 200
+    },
+    {
+        "text_ar": "إِنْ تَكُونُوا تَأْلَمُونَ فَإِنَّهُمْ يَأْلَمُونَ كَمَا تَأْلَمُونَ ۖ وَتَرْجُونَ مِنَ اللَّهِ مَا لَا يَرْجُونَ",
+        "text_en": "If you should be suffering - so are they suffering as you are suffering, but you expect from Allah that which they expect not.",
+        "surah": "An-Nisa",
+        "number": 104
+    },
+    {
+        "text_ar": "وَاصْبِرُوا ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+        "text_en": "And be patient. Indeed, Allah is with the patient.",
+        "surah": "Al-Anfal",
+        "number": 46
+    },
+    {
+        "text_ar": "إِنْ يَكُنْ مِنْكُمْ مِائَةٌ صَابِرَةٌ يَغْلِبُوا مِائَتَيْنِ",
+        "text_en": "If there are among you one hundred who are patient, they will overcome two hundred.",
+        "surah": "Al-Anfal",
+        "number": 66
+    },
+    {
+        "text_ar": "وَاصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ",
+        "text_en": "And be patient, for indeed, Allah does not allow to be lost the reward of those who do good.",
+        "surah": "Hud",
+        "number": 115
+    },
+    {
+        "text_ar": "إِنَّهُ مَنْ يَتَّقِ وَيَصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ",
+        "text_en": "Indeed, he who fears Allah and is patient, then indeed, Allah does not allow to be lost the reward of those who do good.",
+        "surah": "Yusuf",
+        "number": 90
+    },
+    {
+        "text_ar": "وَاصْبِرْ وَمَا صَبْرُكَ إِلَّا بِاللَّهِ",
+        "text_en": "And be patient, [O Muhammad], and your patience is not but through Allah.",
+        "surah": "An-Nahl",
+        "number": 127
+    },
+    {
+        "text_ar": "مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ",
+        "text_en": "What Allah willed [has occurred]; there is no power except in Allah.",
+        "surah": "Al-Kahf",
+        "number": 39
+    },
+    {
+        "text_ar": "وَنُرِيدُ أَنْ نَمُنَّ عَلَى الَّذِينَ اسْتُضْعِفُوا فِي الْأَرْضِ وَنَجْعَلَهُمْ أَئِمَّةً وَنَجْعَلَهُمُ الْوَارِثِينَ",
+        "text_en": "And We wanted to confer favor upon those who were oppressed in the land and make them leaders and make them inheritors.",
+        "surah": "Al-Qasas",
         "number": 5
     },
     {
-        "text_ar": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
-        "text_en": "Guide us to the straight path.",
-        "surah": "Al-Fatiha",
-        "number": 6
+        "text_ar": "فَاصْبِرْ إِنَّ وَعْدَ اللَّهِ حَقٌّ ۖ وَلَا يَسْتَخِفَّنَّكَ الَّذِينَ لَا يُوقِنُونَ",
+        "text_en": "So be patient. Indeed, the promise of Allah is truth. And let them not disquiet you who are not certain [in faith].",
+        "surah": "Ar-Rum",
+        "number": 60
     },
     {
-        "text_ar": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
-        "text_en": "The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray.",
-        "surah": "Al-Fatiha",
-        "number": 7
+        "text_ar": "إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُمْ بِغَيْرِ حِسَابٍ",
+        "text_en": "Indeed, the patient will be given their reward without account.",
+        "surah": "Az-Zumar",
+        "number": 10
     },
     {
-        "text_ar": "الم",
-        "text_en": "Alif, Lam, Meem.",
-        "surah": "Al-Baqarah",
-        "number": 1
+        "text_ar": "وَلَمَنْ صَبَرَ وَغَفَرَ إِنَّ ذَٰلِكَ لَمِنْ عَزْمِ الْأُمُورِ",
+        "text_en": "And whoever is patient and forgives - indeed, that is of the matters [worthy] of resolve.",
+        "surah": "Ash-Shura",
+        "number": 43
     },
     {
-        "text_ar": "ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِلْمُتَّقِينَ",
-        "text_en": "This is the Book about which there is no doubt, a guidance for those conscious of Allah.",
-        "surah": "Al-Baqarah",
-        "number": 2
+        "text_ar": "وَمَا يُلَقَّاهَا إِلَّا الَّذِينَ صَبَرُوا وَمَا يُلَقَّاهَا إِلَّا ذُو حَظٍّ عَظِيمٍ",
+        "text_en": "And none is granted it except those who are patient, and none is granted it except one having a great portion.",
+        "surah": "Fussilat",
+        "number": 35
     },
     {
-        "text_ar": "الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنْفِقُونَ",
-        "text_en": "Who believe in the unseen, establish prayer, and spend out of what We have provided for them.",
-        "surah": "Al-Baqarah",
-        "number": 3
+        "text_ar": "كَتَبَ اللَّهُ لَأَغْلِبَنَّ أَنَا وَرُسُلِي ۚ إِنَّ اللَّهَ قَوِيٌّ عَزِيزٌ",
+        "text_en": "Allah has written, 'I will surely overcome, I and My messengers.' Indeed, Allah is Powerful and Exalted in Might.",
+        "surah": "Al-Mujadila",
+        "number": 21
     },
     {
-        "text_ar": "وَالَّذِينَ يُؤْمِنُونَ بِمَا أُنْزِلَ إِلَيْكَ وَمَا أُنْزِلَ مِنْ قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوقِنُونَ",
-        "text_en": "And who believe in what has been revealed to you, [O Muhammad], and what was revealed before you, and of the Hereafter they are certain [in faith].",
-        "surah": "Al-Baqarah",
-        "number": 4
-    },
-    {
-        "text_ar": "أُولَٰئِكَ عَلَىٰ هُدًى مِنْ رَبِّهِمْ ۖ وَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ",
-        "text_en": "Those are upon [right] guidance from their Lord, and it is those who are the successful.",
-        "surah": "Al-Baqarah",
+        "text_ar": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+        "text_en": "For indeed, with hardship [will be] ease.",
+        "surah": "Al-Inshirah",
         "number": 5
     },
     {
-        "text_ar": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
-        "text_en": "Allah - there is no deity except Him, the Ever-Living, the Sustainer of [all] existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.",
-        "surah": "Al-Baqarah",
-        "number": 255
-    },
-    {
-        "text_ar": "لَا إِكْرَاهَ فِي الدِّينِ ۖ قَدْ تَبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ ۚ فَمَنْ يَكْفُرْ بِالطَّاغُوتِ وَيُؤْمِنْ بِاللَّهِ فَقَدِ اسْتَمْسَكَ بِالْعُرْوَةِ الْوُثْقَىٰ لَا انْفِصَامَ لَهَا ۗ وَاللَّهُ سَمِيعٌ عَلِيمٌ",
-        "text_en": "There shall be no compulsion in [acceptance of] the religion. The right course has become clear from the wrong. So whoever disbelieves in Taghut and believes in Allah has grasped the most trustworthy handhold with no break in it. And Allah is Hearing and Knowing.",
-        "surah": "Al-Baqarah",
-        "number": 256
-    },
-    {
-        "text_ar": "اللَّهُ وَلِيُّ الَّذِينَ آمَنُوا يُخْرِجُهُمْ مِنَ الظُّلُمَاتِ إِلَى النُّورِ ۖ وَالَّذِينَ كَفَرُوا أَوْلِيَاؤُهُمُ الطَّاغُوتُ يُخْرِجُونَهُمْ مِنَ النُّورِ إِلَى الظُّلُمَاتِ ۗ أُولَٰئِكَ أَصْحَابُ النَّارِ ۖ هُمْ فِيهَا خَالِدُونَ",
-        "text_en": "Allah is the ally of those who believe. He brings them out from darknesses into the light. And those who disbelieve - their allies are Taghut. They take them out of the light into darknesses. Those are the companions of the Fire; they will abide eternally therein.",
-        "surah": "Al-Baqarah",
-        "number": 257
+        "text_ar": "وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",
+        "text_en": "And advised each other to truth and advised each other to patience.",
+        "surah": "Al-Asr",
+        "number": 3
     }
 ]
