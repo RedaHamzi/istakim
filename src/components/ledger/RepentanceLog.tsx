@@ -1,21 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { History, CheckCircle2, Calendar } from 'lucide-react';
+import { History, CheckCircle2 } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
 import { format } from 'date-fns';
 
 export const RepentanceLog: React.FC = () => {
   const { penalties } = useApp();
   
-  const paidPenalties = penalties.filter(p => p.isPaid);
-
-  const penaltyIcons: Record<string, string> = {
-    fasting: '🌙',
-    charity: '💝',
-    prayer: '🤲',
-    quran: '📖',
-    custom: '✍️',
-  };
+  const paidPenalties = penalties.filter(p => p.is_paid === 1);
 
   return (
     <div className="bg-card rounded-arch p-4 shadow-md border border-border/50">
@@ -35,21 +27,21 @@ export const RepentanceLog: React.FC = () => {
               className="flex items-center gap-3 p-3 bg-success/5 rounded-lg"
             >
               <div className="w-8 h-8 rounded-full bg-success/20 flex items-center justify-center text-lg">
-                {penalty.definition ? penaltyIcons[penalty.definition.category] : '✓'}
+                ✓
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-foreground truncate">
-                  {penalty.definition?.description || 'Penalty fulfilled'}
+                  {penalty.penalty || 'Penalty fulfilled'}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  for: {penalty.covenant?.title || 'Unknown'}
+                  for: {penalty.covenant_title || 'Unknown covenant'}
                 </p>
               </div>
-              {penalty.paidDate && (
+              {penalty.paid_date && (
                 <div className="text-right">
                   <CheckCircle2 className="w-4 h-4 text-success ml-auto mb-0.5" />
                   <span className="text-xs text-muted-foreground">
-                    {format(new Date(penalty.paidDate), 'MMM d')}
+                    {format(new Date(penalty.paid_date), 'MMM d')}
                   </span>
                 </div>
               )}

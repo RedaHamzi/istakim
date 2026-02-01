@@ -1,4 +1,4 @@
-import { PenaltyLedgerEntry } from '../store/store';
+import { PenaltyLedgerEntry } from '@/types';
 
 export type GardenStatus = 'healthy' | 'withered' | 'dormant';
 
@@ -8,7 +8,7 @@ export const calculateHabitStatus = (
 ): GardenStatus => {
     // If there are unpaid penalties for this covenant, it is withered
     const hasUnpaidPenalties = penalties.some(
-        p => p.covenant_id === covenantId && !p.is_paid
+        p => p.covenant_id === covenantId && p.is_paid === 0
     );
 
     if (hasUnpaidPenalties) {
