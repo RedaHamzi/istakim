@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Lock, Palette, Globe, Sun, Moon } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
+import { useTranslation } from 'react-i18next';
 import { Language } from '@/types';
 
 const languages: { value: Language; label: string; native: string }[] = [
@@ -11,11 +12,17 @@ const languages: { value: Language; label: string; native: string }[] = [
 ];
 
 const VaultPage: React.FC = () => {
+  const { t, i18n } = useTranslation();
   const { settings, updateSettings } = useApp();
   const isDarkMode = settings.theme === 'dark';
 
   const toggleTheme = () => {
     updateSettings({ theme: isDarkMode ? 'light' : 'dark' });
+  };
+
+  const handleLanguageChange = (lang: Language) => {
+    i18n.changeLanguage(lang);
+    updateSettings({ language: lang });
   };
 
   return (
@@ -31,8 +38,8 @@ const VaultPage: React.FC = () => {
             <Lock className="w-6 h-6 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-serif font-bold text-foreground">The Vault</h1>
-            <p className="text-sm text-muted-foreground">Settings & Privacy</p>
+            <h1 className="text-2xl font-serif font-bold text-foreground">{t('settings.title')}</h1>
+            <p className="text-sm text-muted-foreground">{t('settings.subtitle')}</p>
           </div>
         </motion.div>
       </header>
@@ -48,7 +55,7 @@ const VaultPage: React.FC = () => {
         >
           <div className="flex items-center gap-2 mb-4">
             <Palette className="w-5 h-5 text-secondary" />
-            <h2 className="text-lg font-serif font-semibold text-foreground">Aesthetic Preferences</h2>
+            <h2 className="text-lg font-serif font-semibold text-foreground">{t('settings.aesthetic')}</h2>
           </div>
 
           {/* Dark Mode Toggle */}
@@ -59,15 +66,15 @@ const VaultPage: React.FC = () => {
               ) : (
                 <Sun className="w-5 h-5 text-secondary" />
               )}
-              <span className="font-medium text-foreground">Dark Mode</span>
+              <span className="font-medium text-foreground">{t('settings.dark_mode')}</span>
             </div>
 
             {/* Toggle Switch */}
             <button
               onClick={toggleTheme}
               className={`relative w-14 h-8 rounded-full transition-all duration-300 ${isDarkMode
-                  ? 'bg-primary'
-                  : 'bg-muted border border-border'
+                ? 'bg-primary'
+                : 'bg-muted border border-border'
                 }`}
               aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             >
@@ -96,15 +103,15 @@ const VaultPage: React.FC = () => {
         >
           <div className="flex items-center gap-2 mb-4">
             <Globe className="w-5 h-5 text-accent" />
-            <h2 className="text-lg font-serif font-semibold text-foreground">Language</h2>
+            <h2 className="text-lg font-serif font-semibold text-foreground">{t('settings.language')}</h2>
           </div>
 
           <div className="space-y-2">
             {languages.map((lang) => (
               <button
                 key={lang.value}
-                onClick={() => updateSettings({ language: lang.value })}
-                className={`w-full flex items-center justify-between p-3 rounded-lg border-2 transition-all ${settings.language === lang.value
+                onClick={() => handleLanguageChange(lang.value)}
+                className={`w-full flex items-center justify-between p-3 rounded-lg border-2 transition-all ${i18n.language === lang.value
                   ? 'border-primary bg-primary/5'
                   : 'border-border hover:border-primary/30'
                   }`}
@@ -113,7 +120,7 @@ const VaultPage: React.FC = () => {
                   <span className="font-medium text-foreground">{lang.label}</span>
                   <span className="text-sm text-muted-foreground">{lang.native}</span>
                 </div>
-                {settings.language === lang.value && (
+                {i18n.language === lang.value && (
                   <motion.div
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
@@ -134,8 +141,8 @@ const VaultPage: React.FC = () => {
           transition={{ delay: 0.4 }}
           className="text-center py-6"
         >
-          <p className="font-serif text-2xl font-bold text-primary mb-1">Istakim</p>
-          <p className="text-sm text-muted-foreground mb-3">Offline Habit & Promise Tracker</p>
+          <p className="font-serif text-2xl font-bold text-primary mb-1">{t('app_name')}</p>
+          <p className="text-sm text-muted-foreground mb-3">{t('settings.app_description')}</p>
           <p className="text-xs text-muted-foreground/60">Version 1.0.0</p>
           <p className="text-xs text-muted-foreground/60 font-arabic mt-2">
             بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ

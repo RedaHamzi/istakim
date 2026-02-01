@@ -1,5 +1,28 @@
 {
     "app_name": "إستقم",
+    "common": {
+        "mizaan": "الميزان",
+        "garden": "الحديقة",
+        "ledger": "السجل",
+        "vault": "الخزنة"
+    },
+    "settings": {
+        "title": "الخزنة",
+        "subtitle": "الإعدادات والخصوصية",
+        "aesthetic": "التفضيلات الجمالية",
+        "dark_mode": "الوضع الداكن",
+        "language": "اللغة",
+        "app_description": "تتبع العادات والوعود بدون إنترنت"
+    },
+    "status": {
+        "active": "نشط",
+        "completed": "مكتمل",
+        "broken": "مكسور",
+        "done": "تم",
+        "kept": "محفوظ",
+        "streak": "السلسلة",
+        "days": "أيام"
+    },
     "home": {
         "days_left": "الأيام المتبقية",
         "today_checklist": "قائمة اليوم",
@@ -56,6 +79,16 @@
         "no_results": "لم يتم العثور على سجل لهذا البحث",
         "habit_history": "سجل العادات",
         "search": "بحث",
-        "apply": "تطبيق"
+        "apply": "تطبيق",
+        "no_logs": "لم يتم تسجيل أي سجلات عادات بعد",
+        "loading": "جاري تحميل السجل..."
+    },
+    "ledger": {
+        "title": "سجل الكفارات",
+        "subtitle": "الكفارات المستحقة",
+        "no_penalties": "الحمد لله، لا توجد كفارات مستحقة",
+        "fulfill": "أداء",
+        "incurred": "تاريخ",
+        "for_covenant": "لـ"
     }
 }

@@ -271,3 +271,21 @@
     @apply transition-all duration-300 ease-out;
   }
 }
+
+/* RTL Support */
+html.ar {
+  direction: rtl;
+}
+
+html.ar body {
+  font-family: 'Noto Sans Arabic', 'Amiri', 'Inter', system-ui, sans-serif;
+}
+
+/* Flip horizontal gradients in RTL */
+html.ar .bg-gradient-to-r {
+  background-image: linear-gradient(to left, var(--tw-gradient-stops));
+}
+
+html.ar .bg-gradient-to-l {
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+}

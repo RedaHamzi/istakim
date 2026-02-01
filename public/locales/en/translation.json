@@ -1,5 +1,28 @@
 {
     "app_name": "Istakim",
+    "common": {
+        "mizaan": "Mizaan",
+        "garden": "Garden",
+        "ledger": "Ledger",
+        "vault": "Vault"
+    },
+    "settings": {
+        "title": "The Vault",
+        "subtitle": "Settings & Privacy",
+        "aesthetic": "Aesthetic Preferences",
+        "dark_mode": "Dark Mode",
+        "language": "Language",
+        "app_description": "Offline Habit & Promise Tracker"
+    },
+    "status": {
+        "active": "Active",
+        "completed": "Completed",
+        "broken": "Broken",
+        "done": "Done",
+        "kept": "Kept",
+        "streak": "Streak",
+        "days": "days"
+    },
     "home": {
         "days_left": "Days Left",
         "today_checklist": "Today's Checklist",
@@ -56,6 +79,16 @@
         "no_results": "No history found for this search",
         "habit_history": "Habit Log History",
         "search": "Search",
-        "apply": "Apply"
+        "apply": "Apply",
+        "no_logs": "No habit logs recorded yet",
+        "loading": "Loading history..."
+    },
+    "ledger": {
+        "title": "The Penalty Ledger",
+        "subtitle": "Outstanding Kaffarah",
+        "no_penalties": "Alhamdulillah, no outstanding penalties",
+        "fulfill": "Fulfill",
+        "incurred": "Incurred",
+        "for_covenant": "For"
     }
 }

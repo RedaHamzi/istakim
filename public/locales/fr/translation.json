@@ -1,5 +1,28 @@
 {
     "app_name": "Istakim",
+    "common": {
+        "mizaan": "Mizaan",
+        "garden": "Jardin",
+        "ledger": "Registre",
+        "vault": "Coffre"
+    },
+    "settings": {
+        "title": "Le Coffre",
+        "subtitle": "Paramètres & Confidentialité",
+        "aesthetic": "Préférences Esthétiques",
+        "dark_mode": "Mode Sombre",
+        "language": "Langue",
+        "app_description": "Suivi des Habitudes & Promesses Hors Ligne"
+    },
+    "status": {
+        "active": "Actif",
+        "completed": "Terminé",
+        "broken": "Rompu",
+        "done": "Fait",
+        "kept": "Tenu",
+        "streak": "Série",
+        "days": "jours"
+    },
     "home": {
         "days_left": "Jours restants",
         "today_checklist": "Liste d'aujourd'hui",
@@ -56,6 +79,16 @@
         "no_results": "Aucun historique trouvé pour cette recherche",
         "habit_history": "Historique des habitudes",
         "search": "Rechercher",
-        "apply": "Appliquer"
+        "apply": "Appliquer",
+        "no_logs": "Aucun historique d'habitudes enregistré",
+        "loading": "Chargement de l'historique..."
+    },
+    "ledger": {
+        "title": "Le Registre des Pénalités",
+        "subtitle": "Kaffarah en Attente",
+        "no_penalties": "Alhamdulillah, aucune pénalité en attente",
+        "fulfill": "Accomplir",
+        "incurred": "Date",
+        "for_covenant": "Pour"
     }
 }

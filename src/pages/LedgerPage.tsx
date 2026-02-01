@@ -4,8 +4,10 @@ import { BookOpen, AlertTriangle } from 'lucide-react';
 import { PendingPenalties } from '@/components/ledger/PendingPenalties';
 import { RepentanceLog } from '@/components/ledger/RepentanceLog';
 import { useApp } from '@/contexts/AppContext';
+import { useTranslation } from 'react-i18next';
 
 const LedgerPage: React.FC = () => {
+  const { t } = useTranslation();
   const { penalties } = useApp();
 
   const unpaidCount = penalties.filter(p => p.is_paid === 0).length;
@@ -24,8 +26,8 @@ const LedgerPage: React.FC = () => {
             <BookOpen className="w-6 h-6 text-destructive" />
           </div>
           <div>
-            <h1 className="text-2xl font-serif font-bold text-foreground">The Ledger</h1>
-            <p className="text-sm text-muted-foreground">Track your penalties and repentance</p>
+            <h1 className="text-2xl font-serif font-bold text-foreground">{t('ledger.title')}</h1>
+            <p className="text-sm text-muted-foreground">{t('ledger.subtitle')}</p>
           </div>
         </motion.div>
 
@@ -34,32 +36,30 @@ const LedgerPage: React.FC = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className={`mt-4 p-4 rounded-arch ${
-            unpaidCount > 0 
-              ? 'bg-gradient-to-r from-destructive/10 to-secondary/10 border border-destructive/20' 
+          className={`mt-4 p-4 rounded-arch ${unpaidCount > 0
+              ? 'bg-gradient-to-r from-destructive/10 to-secondary/10 border border-destructive/20'
               : 'bg-success/10 border border-success/20'
-          }`}
+            }`}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <AlertTriangle className={`w-6 h-6 ${unpaidCount > 0 ? 'text-destructive' : 'text-success'}`} />
               <div>
                 <p className="font-serif font-semibold text-foreground">
-                  {unpaidCount > 0 ? 'Pending Debts' : 'All Clear'}
+                  {unpaidCount > 0 ? t('ledger.subtitle') : t('ledger.no_penalties')}
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  {unpaidCount > 0 
-                    ? `You have ${unpaidCount} unfulfilled ${unpaidCount === 1 ? 'penalty' : 'penalties'}`
-                    : 'No pending penalties'
+                  {unpaidCount > 0
+                    ? `${unpaidCount} ${t('status.broken')}`
+                    : t('ledger.no_penalties')
                   }
                 </p>
               </div>
             </div>
-            <div className="text-right">
+            <div className="text-end">
               <span className={`text-3xl font-bold ${unpaidCount > 0 ? 'text-destructive' : 'text-success'}`}>
                 {unpaidCount}
               </span>
-              <p className="text-xs text-muted-foreground">unpaid</p>
             </div>
           </div>
         </motion.div>
@@ -73,7 +73,7 @@ const LedgerPage: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
         >
-          <h2 className="text-lg font-serif font-semibold text-foreground mb-3">Pending Penalties</h2>
+          <h2 className="text-lg font-serif font-semibold text-foreground mb-3">{t('ledger.subtitle')}</h2>
           <PendingPenalties />
         </motion.section>
 

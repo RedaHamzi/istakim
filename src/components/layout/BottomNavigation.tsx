@@ -2,16 +2,18 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Scale, Trees, BookOpen, Lock } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const navItems = [
-  { path: '/', icon: Scale, label: 'Mizaan', labelAr: 'الميزان' },
-  { path: '/garden', icon: Trees, label: 'Garden', labelAr: 'الحديقة' },
-  { path: '/ledger', icon: BookOpen, label: 'Ledger', labelAr: 'السجل' },
-  { path: '/vault', icon: Lock, label: 'Vault', labelAr: 'الخزنة' },
+  { path: '/', icon: Scale, labelKey: 'common.mizaan' },
+  { path: '/garden', icon: Trees, labelKey: 'common.garden' },
+  { path: '/ledger', icon: BookOpen, labelKey: 'common.ledger' },
+  { path: '/vault', icon: Lock, labelKey: 'common.vault' },
 ];
 
 export const BottomNavigation: React.FC = () => {
   const location = useLocation();
+  const { t } = useTranslation();
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-lg border-t border-border">
@@ -33,9 +35,8 @@ export const BottomNavigation: React.FC = () => {
                   y: isActive ? -2 : 0,
                 }}
                 transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-                className={`flex flex-col items-center gap-1 ${
-                  isActive ? 'text-primary' : 'text-muted-foreground'
-                }`}
+                className={`flex flex-col items-center gap-1 ${isActive ? 'text-primary' : 'text-muted-foreground'
+                  }`}
               >
                 <div className="relative">
                   {isActive && (
@@ -48,7 +49,7 @@ export const BottomNavigation: React.FC = () => {
                   <Icon className="w-5 h-5 relative z-10" strokeWidth={isActive ? 2.5 : 2} />
                 </div>
                 <span className={`text-xs font-medium ${isActive ? 'font-semibold' : ''}`}>
-                  {item.label}
+                  {t(item.labelKey)}
                 </span>
               </motion.div>
             </Link>
