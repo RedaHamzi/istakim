@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Readex+Pro:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -277,8 +277,29 @@ html.ar {
   direction: rtl;
 }
 
+/* Arabic Typography - Readex Pro for body, Amiri for headings */
 html.ar body {
-  font-family: 'Noto Sans Arabic', 'Amiri', 'Inter', system-ui, sans-serif;
+  font-family: 'Readex Pro', 'Amiri', system-ui, sans-serif;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+}
+
+/* Arabic headings use classical Amiri font */
+html.ar h1,
+html.ar h2,
+html.ar h3,
+html.ar .font-serif {
+  font-family: 'Amiri', serif;
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+/* Arabic labels and small text */
+html.ar label,
+html.ar .text-sm,
+html.ar .text-xs {
+  font-family: 'Readex Pro', sans-serif;
+  line-height: 1.7;
 }
 
 /* Flip horizontal gradients in RTL */

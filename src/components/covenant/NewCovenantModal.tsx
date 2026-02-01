@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles, ArrowUp, ArrowDown, Calendar, AlertTriangle, PenTool, Plus, Tag, Clock } from 'lucide-react';
+import { X, Sparkles, ArrowUp, ArrowDown, Calendar, AlertTriangle, PenTool, Plus, Tag } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
 import { HabitType, PenaltyCategory } from '@/types';
 import { addDays, format } from 'date-fns';
 import { useTranslation } from 'react-i18next';
+import { DatePicker } from '@/components/ui/DatePicker';
+import { TimePicker } from '@/components/ui/TimePicker';
 
 const penaltyOptions: { category: PenaltyCategory; labelKey: string; icon: string }[] = [
   { category: 'feeding', labelKey: 'covenant.penalty_types.feeding', icon: '🍲' },
@@ -224,22 +226,19 @@ export const NewCovenantModal: React.FC = () => {
               {/* Section 3: The Deadline */}
               <div>
                 <label className="block text-sm font-medium text-muted-foreground mb-2">
-                  <Calendar className="w-4 h-4 inline mr-1" />
+                  <Calendar className="w-4 h-4 inline me-1" />
                   {t('covenant.deadline')}
                 </label>
                 <div className="grid grid-cols-2 gap-3">
-                  <input
-                    type="date"
+                  <DatePicker
                     value={deadline}
-                    onChange={(e) => setDeadline(e.target.value)}
+                    onChange={setDeadline}
                     min={format(new Date(), 'yyyy-MM-dd')}
-                    className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                   />
-                  <input
-                    type="time"
+                  <TimePicker
                     value={deadlineTime}
-                    onChange={(e) => setDeadlineTime(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                    onChange={setDeadlineTime}
+                    use24Hour={true}
                   />
                 </div>
               </div>
