@@ -38,10 +38,27 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [penalties, setPenalties] = useState<PenaltyLedgerEntry[]>([]);
   const [habitLogs, setHabitLogs] = useState<Record<number, HabitLog[]>>({});
   const [todayChecklist, setTodayChecklist] = useState<{ id: number; completed: boolean }[]>([]);
-  const [settings, setSettings] = useState<AppSettings>({
-    theme: 'madinah-white',
-    language: 'en',
+  const [settings, setSettings] = useState<AppSettings>(() => {
+    // Read theme from localStorage on initial load, default to 'light'
+    const savedTheme = typeof window !== 'undefined'
+      ? localStorage.getItem('istakim-theme') as 'light' | 'dark' | null
+      : null;
+    return {
+      theme: savedTheme || 'light',
+      language: 'en',
+    };
   });
+
+  // Apply dark class to document and persist to localStorage when theme changes
+  useEffect(() => {
+    const root = document.documentElement;
+    if (settings.theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    localStorage.setItem('istakim-theme', settings.theme);
+  }, [settings.theme]);
   const [isNewCovenantOpen, setNewCovenantOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 

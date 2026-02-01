@@ -1,14 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Lock, Palette, Globe, Info } from 'lucide-react';
+import { Lock, Palette, Globe, Sun, Moon } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
-import { ThemeType, Language } from '@/types';
-
-const themes: { value: ThemeType; label: string; icon: string }[] = [
-  { value: 'madinah-white', label: 'Madinah White', icon: '☀️' },
-  { value: 'night-qiyam', label: 'Night Qiyam', icon: '🌙' },
-  { value: 'sandstone', label: 'Sandstone', icon: '🏜️' },
-];
+import { Language } from '@/types';
 
 const languages: { value: Language; label: string; native: string }[] = [
   { value: 'ar', label: 'Arabic', native: 'العربية' },
@@ -18,6 +12,11 @@ const languages: { value: Language; label: string; native: string }[] = [
 
 const VaultPage: React.FC = () => {
   const { settings, updateSettings } = useApp();
+  const isDarkMode = settings.theme === 'dark';
+
+  const toggleTheme = () => {
+    updateSettings({ theme: isDarkMode ? 'light' : 'dark' });
+  };
 
   return (
     <div className="min-h-screen safe-bottom">
@@ -52,24 +51,39 @@ const VaultPage: React.FC = () => {
             <h2 className="text-lg font-serif font-semibold text-foreground">Aesthetic Preferences</h2>
           </div>
 
-          {/* Theme Selection */}
-          <div className="mb-4">
-            <p className="text-sm font-medium text-muted-foreground mb-2">Theme</p>
-            <div className="grid grid-cols-3 gap-2">
-              {themes.map((theme) => (
-                <button
-                  key={theme.value}
-                  onClick={() => updateSettings({ theme: theme.value })}
-                  className={`flex flex-col items-center gap-1.5 p-3 rounded-lg border-2 transition-all ${settings.theme === theme.value
-                      ? 'border-primary bg-primary/5'
-                      : 'border-border hover:border-primary/30'
-                    }`}
-                >
-                  <span className="text-xl">{theme.icon}</span>
-                  <span className="text-xs font-medium text-foreground">{theme.label}</span>
-                </button>
-              ))}
+          {/* Dark Mode Toggle */}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              {isDarkMode ? (
+                <Moon className="w-5 h-5 text-primary" />
+              ) : (
+                <Sun className="w-5 h-5 text-secondary" />
+              )}
+              <span className="font-medium text-foreground">Dark Mode</span>
             </div>
+
+            {/* Toggle Switch */}
+            <button
+              onClick={toggleTheme}
+              className={`relative w-14 h-8 rounded-full transition-all duration-300 ${isDarkMode
+                  ? 'bg-primary'
+                  : 'bg-muted border border-border'
+                }`}
+              aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              <motion.div
+                className={`absolute top-1 w-6 h-6 rounded-full shadow-md flex items-center justify-center ${isDarkMode ? 'bg-card' : 'bg-white'
+                  }`}
+                animate={{ left: isDarkMode ? '1.75rem' : '0.25rem' }}
+                transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+              >
+                {isDarkMode ? (
+                  <Moon className="w-3.5 h-3.5 text-primary" />
+                ) : (
+                  <Sun className="w-3.5 h-3.5 text-secondary" />
+                )}
+              </motion.div>
+            </button>
           </div>
         </motion.section>
 
@@ -91,8 +105,8 @@ const VaultPage: React.FC = () => {
                 key={lang.value}
                 onClick={() => updateSettings({ language: lang.value })}
                 className={`w-full flex items-center justify-between p-3 rounded-lg border-2 transition-all ${settings.language === lang.value
-                    ? 'border-primary bg-primary/5'
-                    : 'border-border hover:border-primary/30'
+                  ? 'border-primary bg-primary/5'
+                  : 'border-border hover:border-primary/30'
                   }`}
               >
                 <div className="flex items-center gap-3">

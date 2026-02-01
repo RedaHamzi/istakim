@@ -4,7 +4,7 @@ export type HabitType = 'gain' | 'stop';
 export type CovenantStatus = 'active' | 'completed' | 'broken';
 export type LogStatus = 'kept' | 'broken';
 export type PenaltyCategory = 'fasting' | 'charity' | 'prayer' | 'feeding' | 'custom';
-export type ThemeType = 'madinah-white' | 'night-qiyam' | 'sandstone';
+export type ThemeType = 'light' | 'dark';
 export type Language = 'ar' | 'en' | 'fr';
 
 export interface Covenant {

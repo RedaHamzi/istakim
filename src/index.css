@@ -9,8 +9,10 @@
 @layer base {
   :root {
     /* Islamic Emerald Theme */
-    --background: 40 33% 96%; /* Cream/Paper */
-    --foreground: 160 76% 15%; /* Deep Emerald text */
+    --background: 40 33% 96%;
+    /* Cream/Paper */
+    --foreground: 160 76% 15%;
+    /* Deep Emerald text */
 
     --card: 40 40% 98%;
     --card-foreground: 160 76% 15%;
@@ -18,22 +20,27 @@
     --popover: 40 40% 98%;
     --popover-foreground: 160 76% 15%;
 
-    --primary: 160 76% 16%; /* Deep Emerald #064E3B */
+    --primary: 160 76% 16%;
+    /* Deep Emerald #064E3B */
     --primary-foreground: 40 33% 96%;
 
-    --secondary: 38 92% 44%; /* Gold/Amber #D97706 */
+    --secondary: 38 92% 44%;
+    /* Gold/Amber #D97706 */
     --secondary-foreground: 40 33% 96%;
 
     --muted: 40 20% 90%;
     --muted-foreground: 160 30% 40%;
 
-    --accent: 160 60% 25%; /* Lighter emerald */
+    --accent: 160 60% 25%;
+    /* Lighter emerald */
     --accent-foreground: 40 33% 96%;
 
-    --success: 160 84% 39%; /* Light Green #10B981 */
+    --success: 160 84% 39%;
+    /* Light Green #10B981 */
     --success-foreground: 40 33% 96%;
 
-    --destructive: 0 72% 41%; /* Deep Red #B91C1C */
+    --destructive: 0 72% 41%;
+    /* Deep Red #B91C1C */
     --destructive-foreground: 40 33% 96%;
 
     --border: 40 20% 85%;
@@ -66,46 +73,63 @@
   }
 
   .dark {
-    /* Night Qiyam Theme */
-    --background: 220 20% 10%;
-    --foreground: 40 33% 92%;
+    /* Dark Mode - Islamic Emerald Compatible */
+    --background: 222 47% 11%;
+    /* Deep Charcoal/Navy #0F172A */
+    --foreground: 210 40% 98%;
+    /* Off-white #F8FAFC */
 
-    --card: 220 20% 14%;
-    --card-foreground: 40 33% 92%;
+    --card: 217 33% 17%;
+    /* Slightly lighter #1E293B */
+    --card-foreground: 210 40% 98%;
 
-    --popover: 220 20% 14%;
-    --popover-foreground: 40 33% 92%;
+    --popover: 217 33% 17%;
+    --popover-foreground: 210 40% 98%;
 
     --primary: 160 60% 45%;
-    --primary-foreground: 220 20% 10%;
+    /* Vibrant Emerald for dark mode */
+    --primary-foreground: 222 47% 11%;
 
-    --secondary: 38 92% 50%;
-    --secondary-foreground: 220 20% 10%;
+    --secondary: 38 92% 55%;
+    /* Brighter Gold for dark mode */
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 220 15% 20%;
-    --muted-foreground: 40 20% 65%;
+    --muted: 217 19% 27%;
+    /* Slate-700 */
+    --muted-foreground: 215 16% 65%;
+    /* Muted grey #94A3B8 */
 
-    --accent: 160 50% 35%;
-    --accent-foreground: 40 33% 92%;
+    --accent: 160 50% 40%;
+    --accent-foreground: 210 40% 98%;
 
-    --success: 160 70% 50%;
-    --success-foreground: 220 20% 10%;
+    --success: 160 70% 45%;
+    --success-foreground: 222 47% 11%;
 
     --destructive: 0 65% 50%;
-    --destructive-foreground: 40 33% 92%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 220 15% 22%;
-    --input: 220 15% 22%;
+    --border: 217 19% 27%;
+    /* Subtle slate borders */
+    --input: 217 19% 27%;
     --ring: 160 60% 45%;
 
-    --shadow-sm: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
-    --shadow-md: 0 4px 16px -4px hsl(0 0% 0% / 0.4);
-    --shadow-lg: 0 8px 32px -8px hsl(0 0% 0% / 0.5);
-    --shadow-glow: 0 0 24px hsl(38 92% 50% / 0.25);
+    --shadow-sm: 0 2px 8px -2px hsl(0 0% 0% / 0.4);
+    --shadow-md: 0 4px 16px -4px hsl(0 0% 0% / 0.5);
+    --shadow-lg: 0 8px 32px -8px hsl(0 0% 0% / 0.6);
+    --shadow-glow: 0 0 24px hsl(160 60% 45% / 0.3);
 
-    --gradient-emerald: linear-gradient(135deg, hsl(160 60% 35%) 0%, hsl(160 50% 45%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(45 93% 55%) 100%);
-    --gradient-paper: linear-gradient(180deg, hsl(220 20% 10%) 0%, hsl(220 20% 8%) 100%);
+    --gradient-emerald: linear-gradient(135deg, hsl(160 50% 35%) 0%, hsl(160 60% 45%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 92% 55%) 0%, hsl(45 93% 60%) 100%);
+    --gradient-paper: linear-gradient(180deg, hsl(222 47% 11%) 0%, hsl(222 47% 9%) 100%);
+
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 160 60% 45%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 217 19% 27%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 19% 27%;
+    --sidebar-ring: 160 60% 45%;
   }
 }
 
@@ -122,7 +146,12 @@
   }
 
   /* Typography */
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Lora', serif;
     @apply font-semibold tracking-tight;
   }
@@ -142,6 +171,7 @@
 }
 
 @layer components {
+
   /* Arch-style cards */
   .card-arch {
     @apply bg-card rounded-t-[var(--radius-arch)] rounded-b-lg;
@@ -214,6 +244,7 @@
 }
 
 @layer utilities {
+
   /* Smooth scroll */
   .scroll-smooth {
     scroll-behavior: smooth;
