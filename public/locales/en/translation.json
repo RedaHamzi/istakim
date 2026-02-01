@@ -42,5 +42,20 @@
             "custom": "Custom Penalty"
         },
         "sign_button": "Sign My Promise"
+    },
+    "garden": {
+        "title": "Covenant History",
+        "subtitle": "Search and track your journey",
+        "search_placeholder": "Search covenants...",
+        "search_prompt": "Search to view your covenant history",
+        "filter": "Filter",
+        "filter_all": "All Covenants",
+        "filter_active": "Active",
+        "filter_completed": "Completed",
+        "filter_broken": "Broken",
+        "no_results": "No history found for this search",
+        "habit_history": "Habit Log History",
+        "search": "Search",
+        "apply": "Apply"
     }
 }

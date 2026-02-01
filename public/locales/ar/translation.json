@@ -42,5 +42,20 @@
             "custom": "كفارة مخصصة"
         },
         "sign_button": "توقيع العهد"
+    },
+    "garden": {
+        "title": "سجل العهود",
+        "subtitle": "ابحث وتتبع رحلتك",
+        "search_placeholder": "ابحث عن العهود...",
+        "search_prompt": "ابحث لعرض سجل عهودك",
+        "filter": "تصفية",
+        "filter_all": "جميع العهود",
+        "filter_active": "نشط",
+        "filter_completed": "مكتمل",
+        "filter_broken": "مكسور",
+        "no_results": "لم يتم العثور على سجل لهذا البحث",
+        "habit_history": "سجل العادات",
+        "search": "بحث",
+        "apply": "تطبيق"
     }
 }

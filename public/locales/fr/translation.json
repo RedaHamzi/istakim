@@ -42,5 +42,20 @@
             "custom": "Pénalité personnalisée"
         },
         "sign_button": "Signer ma promesse"
+    },
+    "garden": {
+        "title": "Historique des Pactes",
+        "subtitle": "Recherchez et suivez votre parcours",
+        "search_placeholder": "Rechercher des pactes...",
+        "search_prompt": "Recherchez pour voir l'historique de vos pactes",
+        "filter": "Filtrer",
+        "filter_all": "Tous les Pactes",
+        "filter_active": "Actif",
+        "filter_completed": "Terminé",
+        "filter_broken": "Rompu",
+        "no_results": "Aucun historique trouvé pour cette recherche",
+        "habit_history": "Historique des habitudes",
+        "search": "Rechercher",
+        "apply": "Appliquer"
     }
 }
