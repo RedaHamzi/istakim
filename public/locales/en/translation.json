@@ -11,10 +11,8 @@
         "title_placeholder": "e.g., Read Quran, Fast Mondays",
         "habit_type": "Habit Type",
         "types": {
-            "daily": "Daily",
-            "weekly": "Weekly",
-            "stop": "Stop Bad Habit",
-            "once": "One-time"
+            "gain": "Gain Good Habit",
+            "stop": "Stop Bad Habit"
         },
         "deadline": "Deadline",
         "kaffarah_label": "Kaffarah (Penalty)",

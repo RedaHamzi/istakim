@@ -66,6 +66,8 @@ export class DatabaseService {
         title TEXT NOT NULL,
         habit_type TEXT NOT NULL, -- 'daily', 'weekly', 'stop', 'once'
         deadline TEXT, -- ISO Date string
+        deadline_time TEXT, -- HH:mm string
+        constraints TEXT, -- JSON string
         kaffarah_type TEXT,
         kaffarah_amount TEXT,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP
@@ -101,6 +103,20 @@ export class DatabaseService {
     `;
 
     await this.db.execute(schema);
+
+    // Attempt to add columns if they don't exist (migrations)
+    try {
+      await this.db.execute("ALTER TABLE covenants ADD COLUMN constraints TEXT;");
+    } catch (e) {
+      // Column likely exists
+    }
+
+    try {
+      await this.db.execute("ALTER TABLE covenants ADD COLUMN deadline_time TEXT;");
+    } catch (e) {
+      // Column likely exists
+    }
+
     console.log('Schema created/verified');
   }
 
@@ -115,8 +131,8 @@ export class DatabaseService {
 
     // Seed "Daily Ayah"
     const insertCovenant = `
-      INSERT INTO covenants (title, habit_type, deadline, kaffarah_type, kaffarah_amount, created_at)
-      VALUES (?, ?, ?, ?, ?, ?);
+      INSERT INTO covenants (title, habit_type, deadline, deadline_time, constraints, kaffarah_type, kaffarah_amount, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?);
     `;
 
     // We can use run() or query()
@@ -125,6 +141,8 @@ export class DatabaseService {
       'Daily Ayah',
       'daily',
       null,
+      null,
+      '[]',
       'charity',
       '10',
       new Date().toISOString()

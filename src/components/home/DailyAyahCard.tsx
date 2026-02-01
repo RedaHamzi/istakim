@@ -1,12 +1,20 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
-import { dailyAyahs } from '@/data/mockData';
 
-export const DailyAyahCard: React.FC = () => {
-  // Get ayah based on day of year for consistency
-  const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
-  const ayah = dailyAyahs[dayOfYear % dailyAyahs.length];
+interface Ayah {
+  text_ar: string;
+  text_en: string;
+  surah: string;
+  number: number;
+}
+
+interface DailyAyahCardProps {
+  ayah?: Ayah;
+}
+
+export const DailyAyahCard: React.FC<DailyAyahCardProps> = ({ ayah }) => {
+  if (!ayah) return null;
 
   return (
     <motion.div
@@ -33,15 +41,15 @@ export const DailyAyahCard: React.FC = () => {
           </div>
 
           <p className="font-arabic text-2xl leading-relaxed text-right mb-4 text-cream-100">
-            {ayah.arabic}
+            {ayah.text_ar}
           </p>
 
           <p className="font-serif text-base leading-relaxed mb-3 text-cream-100/90">
-            "{ayah.translation}"
+            "{ayah.text_en}"
           </p>
 
           <p className="text-sm text-cream-100/70 font-medium">
-            — {ayah.reference}
+            — {ayah.surah} : {ayah.number}
           </p>
         </div>
 

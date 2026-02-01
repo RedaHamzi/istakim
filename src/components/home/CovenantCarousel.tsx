@@ -1,12 +1,16 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronRight, Flame, Shield, Clock } from 'lucide-react';
-import { useStore } from '@/store/store';
+import { useStore, Covenant } from '@/store/store';
 import { differenceInDays } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { ListModal } from '../shared/ListModal';
 
-export const CovenantCarousel: React.FC = () => {
+interface CovenantCarouselProps {
+  onCovenantClick?: (covenant: Covenant) => void;
+}
+
+export const CovenantCarousel: React.FC<CovenantCarouselProps> = ({ onCovenantClick }) => {
   const { t } = useTranslation();
   const { covenants, refreshCovenants } = useStore();
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -28,7 +32,7 @@ export const CovenantCarousel: React.FC = () => {
 
   const displayedCovenants = covenants.slice(0, 4);
 
-  const renderCovenantCard = (covenant: typeof covenants[0], index: number, isInModal: boolean = false) => {
+  const renderCovenantCard = (covenant: Covenant, index: number, isInModal: boolean = false) => {
     const progress = calculateProgress(covenant.created_at, covenant.deadline);
     const daysLeftVal = covenant.deadline ? differenceInDays(new Date(covenant.deadline), new Date()) : Infinity;
 
@@ -42,8 +46,9 @@ export const CovenantCarousel: React.FC = () => {
         animate={isInModal ? { opacity: 1, y: 0 } : { opacity: 1, x: 0 }}
         transition={{ delay: index * 0.1 }}
         className={isInModal ? 'w-full mb-4' : 'flex-shrink-0 w-72 snap-center'}
+        onClick={() => onCovenantClick?.(covenant)}
       >
-        <div className="bg-card rounded-arch p-5 shadow-md border border-border/50 h-full">
+        <div className="bg-card rounded-arch p-5 shadow-md border border-border/50 h-full cursor-pointer hover:border-primary/50 transition-colors">
           <div className="flex items-start justify-between mb-4">
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-1">

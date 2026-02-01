@@ -6,6 +6,8 @@ export interface Covenant {
     title: string;
     habit_type: 'daily' | 'weekly' | 'stop' | 'once';
     deadline?: string;
+    deadline_time?: string;
+    constraints?: string; // JSON string of string[]
     kaffarah_type?: string;
     kaffarah_amount?: string;
     created_at: string;
@@ -176,14 +178,16 @@ export const useStore = create<AppState>((set, get) => ({
             if (!db) throw new Error('Database not initialized');
 
             const insertCovenant = `
-        INSERT INTO covenants (title, habit_type, deadline, kaffarah_type, kaffarah_amount, created_at)
-        VALUES (?, ?, ?, ?, ?, ?);
+        INSERT INTO covenants (title, habit_type, deadline, deadline_time, constraints, kaffarah_type, kaffarah_amount, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?);
       `;
 
             const res = await db.run(insertCovenant, [
                 covenantData.title,
                 covenantData.habit_type,
                 covenantData.deadline || null,
+                covenantData.deadline_time || null,
+                covenantData.constraints || '[]',
                 covenantData.kaffarah_type || null,
                 covenantData.kaffarah_amount || null,
                 new Date().toISOString()

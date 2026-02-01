@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles, ArrowUp, ArrowDown, Calendar, AlertTriangle, PenTool } from 'lucide-react';
+import { X, Sparkles, ArrowUp, ArrowDown, Calendar, AlertTriangle, PenTool, Plus, Clock, Tag } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
 import { HabitType, PenaltyCategory } from '@/types';
 import { addDays, format } from 'date-fns';
@@ -9,9 +9,9 @@ import { useTranslation } from 'react-i18next';
 
 const penaltyOptions: { category: PenaltyCategory; labelKey: string; icon: string }[] = [
   { category: 'fasting', labelKey: 'covenant.penalty_types.fasting', icon: '🌙' },
-  { category: 'charity', labelKey: 'covenant.penalty_types.amount', icon: '💝' }, // mapping charity to amount logic
-  { category: 'prayer', labelKey: 'covenant.penalty_types.feeding', icon: '🤲' }, // placeholder mapping or need update
-  { category: 'quran', labelKey: 'covenant.penalty_types.fasting', icon: '📖' }, // placeholder
+  { category: 'charity', labelKey: 'covenant.penalty_types.amount', icon: '💝' },
+  { category: 'prayer', labelKey: 'covenant.penalty_types.feeding', icon: '🤲' },
+  { category: 'quran', labelKey: 'covenant.penalty_types.fasting', icon: '📖' },
   { category: 'custom', labelKey: 'covenant.kaffarah_label', icon: '✍️' },
 ];
 
@@ -24,12 +24,29 @@ export const NewCovenantModal: React.FC = () => {
   const [description, setDescription] = useState('');
   const [habitType, setHabitType] = useState<HabitType>('good');
   const [deadline, setDeadline] = useState(format(addDays(new Date(), 30), 'yyyy-MM-dd'));
+  const [deadlineTime, setDeadlineTime] = useState('23:59');
+
+  // Constraints State
+  const [constraints, setConstraints] = useState<string[]>([]);
+  const [constraintInput, setConstraintInput] = useState('');
+
   const [selectedPenalty, setSelectedPenalty] = useState<PenaltyCategory>('fasting');
   const [customPenalty, setCustomPenalty] = useState('');
   const [userName, setUserName] = useState('');
 
+  const handleAddConstraint = () => {
+    if (constraintInput.trim()) {
+      setConstraints([...constraints, constraintInput.trim()]);
+      setConstraintInput('');
+    }
+  };
+
+  const removeConstraint = (index: number) => {
+    setConstraints(constraints.filter((_, i) => i !== index));
+  };
+
   const handleSubmit = async () => {
-    if (!title.trim()) return;
+    if (!title.trim() || !userName.trim()) return;
 
     // Map UI types to DB types
     const dbHabitType = habitType === 'good' ? 'daily' : 'stop';
@@ -41,7 +58,7 @@ export const NewCovenantModal: React.FC = () => {
 
     if (selectedPenalty === 'charity') {
       pType = 'amount';
-      pAmount = customPenalty || '10'; // Default?
+      pAmount = customPenalty || '10';
       pDesc = 'Charity';
     } else if (selectedPenalty === 'fasting') {
       pType = 'fasting';
@@ -51,7 +68,6 @@ export const NewCovenantModal: React.FC = () => {
       pType = 'amount'; // fallback
       pDesc = customPenalty;
     } else {
-      // Handle others or default
       pType = 'amount';
       pDesc = selectedPenalty;
     }
@@ -60,7 +76,9 @@ export const NewCovenantModal: React.FC = () => {
       {
         title: title.trim(),
         habit_type: dbHabitType,
-        deadline: new Date(deadline).toISOString(),
+        deadline: new Date(deadline).toISOString(), // We might want to combine date+time here strictly speaking, but ISO date string is fine for date-fns parsing usually.
+        deadline_time: deadlineTime,
+        constraints: JSON.stringify(constraints),
         kaffarah_type: selectedPenalty,
         kaffarah_amount: customPenalty || pAmount,
       },
@@ -76,6 +94,9 @@ export const NewCovenantModal: React.FC = () => {
     setDescription('');
     setHabitType('good');
     setDeadline(format(addDays(new Date(), 30), 'yyyy-MM-dd'));
+    setDeadlineTime('23:59');
+    setConstraints([]);
+    setConstraintInput('');
     setSelectedPenalty('fasting');
     setCustomPenalty('');
     setUserName('');
@@ -130,14 +151,45 @@ export const NewCovenantModal: React.FC = () => {
                   placeholder={t('covenant.title_placeholder')}
                   className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary font-medium text-lg"
                 />
-                <textarea
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  placeholder={t('covenant.kaffarah_desc')}
-                  rows={2}
-                  className="w-full mt-2 px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary resize-none text-sm"
-                />
               </div>
+
+              {/* Section 1.5: Constraints */}
+              <div>
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
+                  Constraints
+                </label>
+                <div className="flex gap-2 mb-3">
+                  <input
+                    type="text"
+                    value={constraintInput}
+                    onChange={(e) => setConstraintInput(e.target.value)}
+                    placeholder="Add a constraint..."
+                    className="flex-1 px-4 py-2 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                    onKeyDown={(e) => e.key === 'Enter' && handleAddConstraint()}
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddConstraint}
+                    className="p-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors"
+                  >
+                    <Plus className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Constraints Tags - Fixed wrapping logic */}
+                <div className="flex flex-wrap gap-2">
+                  {constraints.map((c, i) => (
+                    <span key={i} className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary/10 text-secondary text-sm border border-secondary/20 max-w-full">
+                      <Tag className="w-3 h-3 flex-shrink-0" />
+                      <span className="truncate">{c}</span>
+                      <button onClick={() => removeConstraint(i)} className="ml-1 hover:text-red-500 flex-shrink-0">
+                        <X className="w-3 h-3" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              </div>
+
 
               {/* Section 2: Type Toggle */}
               <div>
@@ -149,19 +201,19 @@ export const NewCovenantModal: React.FC = () => {
                     type="button"
                     onClick={() => setHabitType('good')}
                     className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-all ${habitType === 'good'
-                        ? 'border-success bg-success/10 text-success'
-                        : 'border-border bg-card text-muted-foreground hover:border-success/50'
+                      ? 'border-success bg-success/10 text-success'
+                      : 'border-border bg-card text-muted-foreground hover:border-success/50'
                       }`}
                   >
                     <ArrowUp className="w-5 h-5" />
-                    <span className="font-medium">{t('covenant.types.daily')}</span>
+                    <span className="font-medium">{t('covenant.types.gain')}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setHabitType('bad')}
                     className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg border-2 transition-all ${habitType === 'bad'
-                        ? 'border-secondary bg-secondary/10 text-secondary'
-                        : 'border-border bg-card text-muted-foreground hover:border-secondary/50'
+                      ? 'border-secondary bg-secondary/10 text-secondary'
+                      : 'border-border bg-card text-muted-foreground hover:border-secondary/50'
                       }`}
                   >
                     <ArrowDown className="w-5 h-5" />
@@ -176,13 +228,21 @@ export const NewCovenantModal: React.FC = () => {
                   <Calendar className="w-4 h-4 inline mr-1" />
                   {t('covenant.deadline')}
                 </label>
-                <input
-                  type="date"
-                  value={deadline}
-                  onChange={(e) => setDeadline(e.target.value)}
-                  min={format(new Date(), 'yyyy-MM-dd')}
-                  className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
-                />
+                <div className="grid grid-cols-2 gap-3">
+                  <input
+                    type="date"
+                    value={deadline}
+                    onChange={(e) => setDeadline(e.target.value)}
+                    min={format(new Date(), 'yyyy-MM-dd')}
+                    className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                  />
+                  <input
+                      type="time"
+                      value={deadlineTime}
+                      onChange={(e) => setDeadlineTime(e.target.value)}
+                      className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                    />
+                </div>
               </div>
 
               {/* Section 4: The Kaffarah (Penalty) */}
@@ -198,8 +258,8 @@ export const NewCovenantModal: React.FC = () => {
                       type="button"
                       onClick={() => setSelectedPenalty(option.category)}
                       className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border-2 transition-all text-left ${selectedPenalty === option.category
-                          ? 'border-primary bg-primary/5 text-foreground'
-                          : 'border-border bg-card text-muted-foreground hover:border-primary/30'
+                        ? 'border-primary bg-primary/5 text-foreground'
+                        : 'border-border bg-card text-muted-foreground hover:border-primary/30'
                         }`}
                     >
                       <span className="text-lg">{option.icon}</span>
@@ -223,13 +283,13 @@ export const NewCovenantModal: React.FC = () => {
               <div>
                 <label className="block text-sm font-medium text-muted-foreground mb-2">
                   <PenTool className="w-4 h-4 inline mr-1" />
-                  {t('covenant.sign_button')}
+                  Signature
                 </label>
                 <input
                   type="text"
                   value={userName}
                   onChange={(e) => setUserName(e.target.value)}
-                  placeholder="Your name"
+                  placeholder="Your Name"
                   className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary font-serif italic text-lg"
                 />
               </div>
@@ -238,12 +298,12 @@ export const NewCovenantModal: React.FC = () => {
               <motion.button
                 type="button"
                 onClick={handleSubmit}
-                disabled={!title.trim()}
+                disabled={!title.trim() || !userName.trim()}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className={`w-full py-4 rounded-arch font-serif font-semibold text-lg transition-all ${title.trim()
-                    ? 'bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-md'
-                    : 'bg-muted text-muted-foreground cursor-not-allowed'
+                className={`w-full py-4 rounded-arch font-serif font-semibold text-lg transition-all ${title.trim() && userName.trim()
+                  ? 'bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-md'
+                  : 'bg-muted text-muted-foreground cursor-not-allowed'
                   }`}
               >
                 ✨ {t('covenant.sign_button')} ✨
