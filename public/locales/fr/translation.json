@@ -84,11 +84,28 @@
         "loading": "Chargement de l'historique..."
     },
     "ledger": {
-        "title": "Le Registre des Pénalités",
-        "subtitle": "Kaffarah en Attente",
+        "title": "Le Registre",
+        "subtitle": "Kaffarahs en attente",
         "no_penalties": "Alhamdulillah, aucune pénalité en attente",
         "fulfill": "Accomplir",
-        "incurred": "Date",
+        "incurred": "Encouru le",
         "for_covenant": "Pour"
+    },
+    "help": {
+        "title": "Guide de l'Istiqama",
+        "mizaan_title": "Mizaan (Balance)",
+        "mizaan_desc": "Votre liste quotidienne. Complétez vos habitudes pour maintenir l'équilibre.",
+        "garden_title": "Jardin",
+        "garden_desc": "Votre historique. Regardez votre constance grandir comme un arbre.",
+        "ledger_title": "Registre",
+        "ledger_desc": "Le lieu de la responsabilité. Accomplissez les pénalités pour purifier votre dossier.",
+        "goal": "L'Objectif : Atteindre l'Istiqama (Fermeté) par la discipline quotidienne.",
+        "button": "Aide & Guide"
+    },
+    "contact": {
+        "title": "Contacter le Développeur",
+        "message": "Fait avec amour par Reda Hamzi",
+        "email": "nm_hamzi@esi.dz",
+        "button": "Contacter le Développeur"
     }
 }

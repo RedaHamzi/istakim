@@ -90,5 +90,22 @@
         "fulfill": "Fulfill",
         "incurred": "Incurred",
         "for_covenant": "For"
+    },
+    "help": {
+        "title": "A Guide to Istiqama",
+        "mizaan_title": "Mizaan (Balance)",
+        "mizaan_desc": "Your daily checklist. Complete habits to maintain balance.",
+        "garden_title": "Garden",
+        "garden_desc": "Your long-term history. Watch your consistency grow like a tree.",
+        "ledger_title": "Ledger",
+        "ledger_desc": "The place of accountability. Fulfill penalties to purify your record.",
+        "goal": "The Goal: To achieve Istiqama (Steadfastness) through daily discipline.",
+        "button": "Help & Guide"
+    },
+    "contact": {
+        "title": "Contact Developer",
+        "message": "Made with Love by Reda Hamzi",
+        "email": "nm_hamzi@esi.dz",
+        "button": "Contact Developer"
     }
 }
