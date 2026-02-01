@@ -41,8 +41,6 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [settings, setSettings] = useState<AppSettings>({
     theme: 'madinah-white',
     language: 'en',
-    showIslamicDate: true,
-    biometricLock: false,
   });
   const [isNewCovenantOpen, setNewCovenantOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);

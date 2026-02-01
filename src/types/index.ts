@@ -58,6 +58,4 @@ export interface DailyAyah {
 export interface AppSettings {
   theme: ThemeType;
   language: Language;
-  showIslamicDate: boolean;
-  biometricLock: boolean;
 }
